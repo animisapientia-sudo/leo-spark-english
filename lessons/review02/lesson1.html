@@ -860,8 +860,8 @@ $('#rcRes').onclick=()=>{
 })();
 
 /* ---------- 6. can / can't gaps ---------- */
-const GAPS=[['Spark','fly','can','fly'],['Spark','swim','can\'t','swim'],['Leo','ride a bike','can','ride a bike'],['Leo','fly','can\'t','fly'],['Spark','play football','can','play football']];
-$('#gaps').innerHTML=GAPS.map(([who,verb,ans,img],i)=>`<div class="gapline gap">${photo(img)}<span>${who} <select data-a="${ans}"><option value="">…</option><option>can</option><option>can't</option></select> ${verb}.</span> ${sayBtn(`${who} ${ans} ${verb}.`)}</div>`).join('');
+const GAPS=[['Spark','fly','can','spark'],['Spark','swim','can\'t','spark'],['Leo','ride a bike','can','ride a bike'],['Leo','fly','can\'t','spark'],['Spark','play football','can','play football']];
+$('#gaps').innerHTML=GAPS.map(([who,verb,ans,img],i)=>`<div class="gapline gap">${img==='spark'?`<div class="ph" style="background:#eef7e8;padding:4px">${SPARK}</div>`:photo(img)}<span>${who} <select data-a="${ans}"><option value="">…</option><option>can</option><option>can't</option></select> ${verb}.</span> ${sayBtn(`${who} ${ans} ${verb}.`)}</div>`).join('');
 $('#gapChk').onclick=()=>{ let ok=0; document.querySelectorAll('#gaps select').forEach(s=>{ const good=s.value===s.dataset.a; s.style.borderColor=good?'#4caf50':'#e85d75'; if(good) ok++; }); $('#gapFb').innerHTML=`${ok} / ${GAPS.length}` + (ok===GAPS.length?' <span class="ok">Super! 🔑</span>':''); if(ok===GAPS.length) key('gaps',2); };
 $('#gapShow').onclick=()=>document.querySelectorAll('#gaps select').forEach(s=>s.value=s.dataset.a);
 
