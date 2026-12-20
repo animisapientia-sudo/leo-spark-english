@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonics Map · Leo & Spark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#2d1b69; --plum:#5b3cc4; --sun:#ffcf33; --pink:#ff7eb6; --paper:#fffaf0; --ink:#21184a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Nunito',sans-serif; color:var(--ink); background:linear-gradient(160deg,#3b2a8c, #6a4fd6 55%, #9a7cf0); min-height:100vh; }
+  header { max-width:1000px; margin:auto; padding:18px 20px 4px; display:flex; align-items:center; gap:14px; color:#fff; }
+  header a { color:var(--sun); font-weight:800; text-decoration:none; }
+  h1 { font-family:'Sniglet'; font-size:2.3rem; margin:0; }
+  .lead { max-width:1000px; margin:0 auto; padding:0 20px; color:#ece6ff; font-weight:700; }
+  .lead i { color:#d9ceff; }
+  main { max-width:1000px; margin:14px auto 60px; padding:0 20px; display:flex; flex-direction:column; gap:16px; }
+  .stage { background:var(--paper); border-radius:22px; padding:16px 18px; border:4px solid var(--night); box-shadow:6px 6px 0 rgba(20,10,60,.6); }
+  .stage h2 { font-family:'Sniglet'; margin:0 0 4px; font-size:1.5rem; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .stage h2 small { font-family:'Nunito'; font-size:.85rem; color:#7a6fa8; font-weight:800; }
+  .sounds { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; margin-top:8px; }
+  .snd { background:#fff; border:3px solid #d9d0ff; border-radius:16px; padding:10px 12px; position:relative; }
+  .snd.learnt { border-color:#5ec26a; background:#f1fbee; }
+  .snd .big { font-family:'Sniglet'; font-size:1.9rem; color:var(--plum); }
+  .snd .star { position:absolute; right:8px; top:6px; border:none; background:none; font-size:1.4rem; cursor:pointer; filter:grayscale(1); opacity:.4; }
+  .snd.learnt .star { filter:none; opacity:1; }
+  .words { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .word { border:2px solid var(--night); background:var(--sun); border-radius:10px; padding:4px 10px; font-weight:800; cursor:pointer; font-size:1.05rem; }
+  .blend { margin-top:8px; min-height:44px; display:flex; gap:4px; align-items:center; }
+  .blend span { font-family:'Sniglet'; font-size:1.7rem; padding:0 6px; border-radius:8px; background:#efeaff; opacity:.25; transition:opacity .2s, background .2s; }
+  .blend span.lit { opacity:1; background:var(--pink); color:#fff; }
+  .blend span.all { opacity:1; background:var(--sun); color:var(--ink); }
+  .teacher { position:fixed; right:16px; bottom:16px; background:var(--sun); color:var(--ink); border:3px solid var(--night); border-radius:14px; padding:10px 14px; font-family:'Sniglet'; font-size:1.05rem; cursor:pointer; }
+  #tnotes { display:none; position:fixed; right:16px; bottom:70px; width:min(400px,92vw); background:#fff; border:3px solid var(--night); border-radius:16px; padding:14px 16px; font-size:.92rem; max-height:70vh; overflow:auto; }
+  #tnotes.show { display:block; }
+</style>
+</head>
+<body>
+<header><a href="index.html">← Home</a><h1>Phonics Map</h1></header>
+<p class="lead">Tap a word: see the sounds, then hear the word.<br><i>Тапни слово: подивись на звуки по черзі й послухай усе слово. Прочитав сам — постав ⭐.</i></p>
+<main id="map"></main>
+
+<button class="teacher" onclick="document.getElementById('tnotes').classList.toggle('show')">Teacher</button>
+<div id="tnotes">
+  <b>Для мами: як працювати з картою</b>
+  <ol>
+    <li>Спершу Ілля читає слово сам, вголос, по звуках (c–a–t → cat). Лише потім тапає, щоб перевірити.</li>
+    <li>Букви підсвічуються по групах звуків: <i>sh</i>, <i>ch</i>, <i>a_e</i> світяться разом — це один звук.</li>
+    <li>⭐ ставимо, коли всі 4 слова прочитані без підказки.</li>
+    <li>Гра «Real or alien?»: назви вигадане слово з цим звуком (zat, shib, keam) — Ілля читає і каже, справжнє воно чи ні.</li>
+    <li>Ігри без екрана — у книжці «365 Fun Phonics Activities»; слова й історії — Oxford Phonics World 2–5.</li>
+  </ol>
+  <p>Вимова через браузер — для повних слів. Окремі звуки показуй сама: браузер вимовляє букви як назви (ei, bi), а не як звуки.</p>
+</div>
+
+<script src="js/course-data.js"></script>
+<script>
+  const learnt = store.get('phonics', {});
+  const GRAPH = ['tch','igh','sh','ch','th','wh','ck','ar','ir','ur','er','or','ow','ou','oi','oy','oo','ew','ue','ee','ea','ai','ay','oa','ie','kn','wr','mb','ng','nk','bl','cl','fl','fr','gr','dr','tr','sp','st','sw','ed'];
+  function split(word) {
+    // magic e: a_e, i_e, o_e, u_e — підсвічуємо голосну і кінцеве e разом
+    const parts = []; let i = 0;
+    const magic = /^[^aeiou]*[aeiou][^aeiouwy]e$/.test(word) && word.length <= 5;
+    while (i < word.length) {
+      const g = GRAPH.find(g => word.startsWith(g, i) && !(g === 'ed' && i + 2 !== word.length));
+      if (g) { parts.push({ t: g, g: parts.length }); i += g.length; }
+      else { parts.push({ t: word[i], g: parts.length }); i++; }
+    }
+    if (magic) { const v = parts.findIndex(p => /[aeiou]/.test(p.t)); parts[parts.length - 1].g = parts[v].g; }
+    return parts;
+  }
+  function blend(box, word) {
+    const parts = split(word);
+    box.innerHTML = parts.map(p => `<span data-g="${p.g}">${p.t}</span>`).join('');
+    const groups = [...new Set(parts.map(p => p.g))];
+    groups.forEach((g, k) => setTimeout(() => {
+      box.querySelectorAll('span').forEach(s => s.classList.toggle('lit', +s.dataset.g === g));
+    }, 450 * k));
+    setTimeout(() => { box.querySelectorAll('span').forEach(s => { s.classList.remove('lit'); s.classList.add('all'); }); say(word, 0.8); }, 450 * groups.length + 100);
+  }
+  const map = document.getElementById('map');
+  COURSE.phonics.forEach((st, si) => {
+    const sec = document.createElement('section'); sec.className = 'stage';
+    sec.innerHTML = `<h2>${st.stage} <small>${st.book}</small></h2><div class="sounds">${st.sounds.map((s, k) => {
+      const key = si + ':' + s.s;
+      return `<div class="snd ${learnt[key] ? 'learnt' : ''}" data-k="${key}"><button class="star" title="Прочитав сам">⭐</button>
+        <div class="big">${s.s}</div><div class="words">${s.words.map(w => `<button class="word">${w}</button>`).join('')}</div>
+        <div class="blend"></div></div>`;
+    }).join('')}</div>`;
+    map.appendChild(sec);
+  });
+  map.querySelectorAll('.snd').forEach(card => {
+    const box = card.querySelector('.blend');
+    card.querySelectorAll('.word').forEach(b => b.onclick = () => blend(box, b.textContent));
+    card.querySelector('.star').onclick = () => {
+      const k = card.dataset.k; learnt[k] = !learnt[k]; if (!learnt[k]) delete learnt[k];
+      store.set('phonics', learnt); card.classList.toggle('learnt', !!learnt[k]); if (learnt[k]) say('Well done!');
+    };
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English with Leo & Spark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --sky:#dff3ff; --ink:#2b2d42; --orange:#ff8a3d; --sun:#ffd23f; --card:#ffffff; --muted:#6b7280; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Nunito',sans-serif; color:var(--ink);
+         background: linear-gradient(180deg,#bfe7ff 0%, var(--sky) 40%, #fff7e6 100%); min-height:100vh; }
+  header { display:flex; align-items:center; gap:18px; padding:22px 28px 6px; max-width:1100px; margin:auto; }
+  .spark { width:96px; flex:none; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-3deg); } }
+  h1 { font-family:'Fredoka',sans-serif; font-size:2.3rem; margin:0; line-height:1.1; }
+  h1 span { color:var(--orange); }
+  .sub { margin:4px 0 0; color:var(--muted); font-weight:600; }
+  .bubble { background:#fff; border:3px solid var(--ink); border-radius:18px; padding:10px 14px; font-weight:700;
+            position:relative; margin-left:auto; max-width:300px; box-shadow:4px 4px 0 var(--ink); }
+  .bubble:before { content:""; position:absolute; left:-14px; top:22px; border:7px solid transparent; border-right-color:var(--ink); }
+  .bubble i { display:block; font-weight:600; color:var(--muted); font-size:.9rem; }
+  nav.tools { max-width:1100px; margin:14px auto 0; padding:0 28px; display:flex; flex-wrap:wrap; gap:12px; }
+  nav.tools a { text-decoration:none; color:var(--ink); background:var(--sun); border:3px solid var(--ink);
+                border-radius:14px; padding:10px 16px; font-family:'Fredoka'; font-size:1.1rem; box-shadow:0 4px 0 var(--ink); }
+  nav.tools a:hover { transform: translateY(2px); box-shadow:0 2px 0 var(--ink); }
+  nav.tools a.alt { background:#fff; }
+  main { max-width:1100px; margin:auto; padding:18px 28px 60px; }
+  .progress { display:flex; align-items:center; gap:12px; margin:8px 0 18px; font-weight:800; }
+  .bar { flex:1; height:16px; background:#fff; border:3px solid var(--ink); border-radius:12px; overflow:hidden; }
+  .bar div { height:100%; background: repeating-linear-gradient(45deg,#5ec26a 0 12px,#4caf58 12px 24px); width:0; transition:width .5s; }
+  .path { display:grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap:18px; align-items:start; }
+  .unit { background:var(--card); border:3px solid var(--ink); border-radius:20px; overflow:hidden; box-shadow:5px 5px 0 rgba(43,45,66,.85); }
+  .unit .top { padding:14px 16px; color:#fff; cursor:pointer; display:flex; gap:10px; align-items:flex-start; }
+  .unit .num { font-family:'Fredoka'; font-size:2rem; background:rgba(255,255,255,.25); border-radius:12px; padding:0 10px; line-height:1.4; }
+  .unit h2 { font-family:'Fredoka'; margin:0; font-size:1.35rem; }
+  .unit .uk { opacity:.95; font-weight:600; font-size:.95rem; }
+  .unit .dates { font-size:.8rem; opacity:.9; margin-top:2px; }
+  .unit .stars { margin-left:auto; font-family:'Fredoka'; background:rgba(0,0,0,.15); border-radius:10px; padding:2px 8px; white-space:nowrap; }
+  .meta { padding:10px 16px 4px; font-size:.88rem; display:grid; grid-template-columns:auto 1fr; gap:3px 10px; }
+  .meta b { color:var(--muted); font-weight:800; }
+  ul.lessons { list-style:none; margin:0; padding:6px 10px 14px; display:none; }
+  .unit.open ul.lessons { display:block; }
+  ul.lessons li { display:flex; align-items:center; gap:10px; padding:7px 8px; border-radius:10px; }
+  ul.lessons li:nth-child(odd) { background:#f6f7fb; }
+  .ln { width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); display:grid; place-items:center; font-family:'Fredoka'; flex:none; }
+  .lt { flex:1; line-height:1.15; }
+  .lt small { display:block; color:var(--muted); font-style:italic; }
+  .go { text-decoration:none; font-family:'Fredoka'; padding:5px 12px; border-radius:10px; border:2px solid var(--ink); color:var(--ink); background:var(--sun); }
+  .soon { font-size:.8rem; color:var(--muted); font-weight:700; }
+  .done { cursor:pointer; font-size:1.3rem; background:none; border:none; filter:grayscale(1); opacity:.45; }
+  .done.on { filter:none; opacity:1; }
+  .toggle { display:block; width:100%; border:none; border-top:2px dashed #d5d8e6; background:#fff; padding:8px; font-family:'Fredoka'; font-size:1rem; cursor:pointer; color:var(--ink); }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:20px; }
+  .teacher { position:fixed; right:16px; bottom:16px; background:var(--ink); color:#fff; border:none; border-radius:14px; padding:10px 14px; font-family:'Fredoka'; cursor:pointer; }
+  #tnotes { display:none; position:fixed; right:16px; bottom:66px; width:min(380px,92vw); background:#fff; border:3px solid var(--ink); border-radius:16px; padding:14px 16px; box-shadow:5px 5px 0 var(--ink); font-size:.92rem; max-height:70vh; overflow:auto; }
+  #tnotes.show { display:block; }
+  @media (max-width:640px){ header{flex-wrap:wrap} .bubble{margin-left:0} h1{font-size:1.8rem} }
+</style>
+</head>
+<body>
+<header>
+  <div class="spark" id="spark"></div>
+  <div>
+    <h1>English with <span>Leo</span> &amp; <span>Spark</span></h1>
+    <p class="sub">Illya · Quick Minds 3 · 4 lessons a week</p>
+  </div>
+  <div class="bubble" id="bubble">Hi, Illya! Let's learn!<i>Привіт, Ілле! Вчимося разом!</i></div>
+</header>
+
+<nav class="tools">
+  <a href="word-bank.html">Word Bank</a>
+  <a href="phonics.html">Phonics Map</a>
+  <a class="alt" id="planLink" href="#" target="_blank" rel="noopener">План курсу</a>
+</nav>
+
+<main>
+  <div class="progress"><span>My stars:</span><div class="bar"><div id="bar"></div></div><span id="count">0</span></div>
+  <div class="path" id="path"></div>
+</main>
+
+<footer>Тапни на юніт, щоб побачити уроки. Після уроку тапни ⭐ — і він зарахується.</footer>
+
+<button class="teacher" onclick="document.getElementById('tnotes').classList.toggle('show')">Teacher</button>
+<div id="tnotes">
+  <b>Для мами</b>
+  <p>Новий урок з'являється тут, коли в <code>js/course-data.js</code> біля нього стоїть <code>ready: true</code>, а файл лежить у папці <code>lessons/...</code>.</p>
+  <p>Зірки (пройдені уроки) зберігаються лише в цьому браузері на цьому пристрої.</p>
+  <p>Будова юніту (1 тиждень): 1 Words → 2 Grammar → 3 Story &amp; Reading → 4 Writing, Project &amp; Review.</p>
+</div>
+
+<script src="js/course-data.js"></script>
+<script src="js/spark.js"></script>
+<script>
+  const C = window.COURSE;
+  document.getElementById('spark').innerHTML = SPARK_SVG;
+  document.getElementById('planLink').href = C.planUrl;
+  const done = store.get('done', {});
+  const open = store.get('open', {});
+
+  function render() {
+    const path = document.getElementById('path');
+    path.innerHTML = '';
+    let total = 0, got = 0;
+    C.units.forEach(u => {
+      const ls = u.lessons || [];
+      const g = ls.filter(l => done[u.id + '-' + l.n]).length;
+      total += ls.length; got += g;
+      const el = document.createElement('section');
+      el.className = 'unit' + (open[u.id] ? ' open' : '');
+      el.innerHTML = `
+        <div class="top" style="background:${u.color}">
+          <div class="num">${u.kind === 'unit' ? u.num : '★'}</div>
+          <div><h2>${u.kind === 'unit' ? 'Unit ' + u.num + ' · ' : ''}${u.title}</h2>
+            <div class="uk">${u.uk}</div><div class="dates">${u.dates}</div></div>
+          <div class="stars">⭐ ${g}/${ls.length}</div>
+        </div>
+        ${u.kind === 'unit' ? `<div class="meta">
+          <b>Story</b><span>${u.story}</span>
+          <b>Think, feel, grow</b><span>${u.value}</span>
+          <b>Tale</b><span>${u.tale}</span>
+          <b>Project</b><span>${u.project}</span>
+          <b>Game</b><span>${u.game}</span>
+          <b>Phonics</b><span>${u.phonics}</span></div>` : ''}
+        <ul class="lessons">${ls.map(l => {
+          const key = u.id + '-' + l.n;
+          return `<li><span class="ln">${l.n}</span>
+            <span class="lt">${l.name}<small>${l.uk}</small></span>
+            ${l.ready ? `<a class="go" href="${l.file}">Go!</a>` : `<span class="soon">скоро</span>`}
+            <button class="done ${done[key] ? 'on' : ''}" data-k="${key}" title="Пройдено">⭐</button></li>`;
+        }).join('')}</ul>
+        <button class="toggle">${open[u.id] ? 'Hide lessons ▲' : 'Show lessons ▼'}</button>`;
+      const flip = () => { open[u.id] = !open[u.id]; store.set('open', open); render(); };
+      el.querySelector('.top').onclick = flip;
+      el.querySelector('.toggle').onclick = flip;
+      el.querySelectorAll('.done').forEach(b => b.onclick = () => {
+        const k = b.dataset.k; done[k] = !done[k]; store.set('done', done);
+        if (done[k]) { say('Well done!'); }
+        render();
+      });
+      path.appendChild(el);
+    });
+    document.getElementById('bar').style.width = (total ? got / total * 100 : 0) + '%';
+    document.getElementById('count').textContent = got + ' / ' + total;
+  }
+  render();
+  document.getElementById('spark').onclick = () => say("Hi, Illya! I'm Spark. Let's learn English!");
+</script>
+</body>
+</html>

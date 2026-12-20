@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Bank · Leo & Spark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#e8fbf4; --teal:#0f9d8a; --deep:#0b4f49; --coral:#ff6f61; --lemon:#fff3b0; --ink:#173a37; --muted:#5d7a76; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Nunito',sans-serif; color:var(--ink); background:
+         radial-gradient(circle at 10% 10%, #c9f5e6 0 120px, transparent 121px),
+         radial-gradient(circle at 90% 80%, #ffe0d9 0 160px, transparent 161px), var(--bg); min-height:100vh; }
+  header { max-width:980px; margin:auto; padding:18px 20px 0; display:flex; align-items:center; gap:14px; }
+  header a { color:var(--deep); font-weight:800; text-decoration:none; }
+  h1 { font-family:'Baloo 2'; font-size:2.2rem; margin:0; color:var(--deep); }
+  .units, .modes { max-width:980px; margin:12px auto 0; padding:0 20px; display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:2.5px solid var(--deep); background:#fff; color:var(--deep); border-radius:999px; padding:6px 14px; font-weight:800; cursor:pointer; font-family:'Nunito'; }
+  .chip.on { background:var(--deep); color:#fff; }
+  .mode { border:none; background:#fff; border-bottom:4px solid #bfe9de; border-radius:12px; padding:8px 14px; font-family:'Baloo 2'; font-size:1.05rem; cursor:pointer; color:var(--ink); }
+  .mode.on { background:var(--teal); color:#fff; border-bottom-color:var(--deep); }
+  .due { background:var(--coral) !important; color:#fff !important; border-bottom-color:#c24438 !important; }
+  main { max-width:980px; margin:16px auto 50px; padding:0 20px; }
+  .panel { background:#fff; border-radius:22px; padding:22px; box-shadow:0 8px 0 #bfe9de; min-height:360px; }
+  .hint { font-style:italic; color:var(--muted); margin:2px 0 14px; }
+  h2 { font-family:'Baloo 2'; margin:0; font-size:1.5rem; }
+  /* Cards */
+  .card-wrap { perspective:1200px; width:min(420px,100%); height:300px; margin:12px auto; cursor:pointer; }
+  .card { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .5s; }
+  .card.flip { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; backface-visibility:hidden; border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center; border:4px solid var(--deep); }
+  .front { background:var(--lemon); }
+  .back { background:#d6f5ec; transform:rotateY(180deg); }
+  .face .w { font-family:'Baloo 2'; font-size:2.4rem; line-height:1.1; }
+  .face img { max-width:70%; max-height:140px; border-radius:12px; margin-bottom:8px; object-fit:cover; }
+  .face .tr { font-size:1.6rem; font-weight:800; }
+  .face .ex { margin-top:10px; font-size:1.1rem; }
+  .row { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .btn { border:none; border-radius:14px; padding:10px 16px; font-family:'Baloo 2'; font-size:1.1rem; cursor:pointer; background:var(--teal); color:#fff; box-shadow:0 4px 0 var(--deep); }
+  .btn:active { transform:translateY(3px); box-shadow:0 1px 0 var(--deep); }
+  .btn.light { background:#fff; color:var(--deep); border:2.5px solid var(--deep); }
+  .btn.coral { background:var(--coral); box-shadow:0 4px 0 #c24438; }
+  .say { border:none; background:var(--lemon); border-radius:50%; width:44px; height:44px; font-size:1.3rem; cursor:pointer; }
+  .counter { text-align:center; color:var(--muted); font-weight:800; }
+  /* Pairs */
+  .pairs { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:640px; margin:auto; }
+  .tile { border:3px solid #bfe9de; border-radius:14px; padding:12px; text-align:center; font-weight:800; cursor:pointer; background:#fff; font-size:1.1rem; }
+  .tile.sel { border-color:var(--teal); background:#e3faf3; }
+  .tile.ok { border-color:#5ec26a; background:#e9f9e5; color:#3b8a45; cursor:default; }
+  .tile.bad { border-color:var(--coral); animation: shake .3s; }
+  @keyframes shake { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  /* Quiz */
+  .q { font-size:1.6rem; font-weight:800; text-align:center; margin:16px 0; }
+  .q .gap { display:inline-block; min-width:110px; border-bottom:3px dashed var(--teal); }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; max-width:640px; margin:auto; }
+  .opt { border:3px solid #bfe9de; border-radius:14px; padding:12px; font-size:1.15rem; font-weight:800; background:#fff; cursor:pointer; }
+  .opt.ok { border-color:#5ec26a; background:#e9f9e5; }
+  .opt.bad { border-color:var(--coral); background:#ffe9e6; }
+  .score { text-align:center; font-family:'Baloo 2'; font-size:1.3rem; color:var(--deep); }
+  input.type { font-size:1.6rem; padding:10px 14px; border-radius:14px; border:3px solid var(--teal); width:min(360px,100%); text-align:center; font-family:'Nunito'; font-weight:800; }
+  .letters { letter-spacing:6px; font-size:1.4rem; color:var(--muted); text-align:center; }
+  .fb { text-align:center; font-weight:800; min-height:28px; margin-top:8px; }
+  .list { columns:2; column-gap:24px; }
+  .list div { break-inside:avoid; padding:6px 0; border-bottom:1px dashed #cde9e2; display:flex; gap:8px; align-items:center; }
+  .list b { min-width:40%; }
+  .teacher { position:fixed; right:16px; bottom:16px; background:var(--deep); color:#fff; border:none; border-radius:14px; padding:10px 14px; font-family:'Baloo 2'; cursor:pointer; }
+  #tnotes { display:none; position:fixed; right:16px; bottom:66px; width:min(380px,92vw); background:#fff; border:3px solid var(--deep); border-radius:16px; padding:14px 16px; font-size:.92rem; }
+  #tnotes.show { display:block; }
+  @media (max-width:600px){ .list{columns:1} .pairs{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← Home</a>
+  <h1>Word Bank</h1>
+</header>
+<div class="units" id="units"></div>
+<div class="modes" id="modes"></div>
+<main><div class="panel" id="panel"></div></main>
+
+<button class="teacher" onclick="document.getElementById('tnotes').classList.toggle('show')">Teacher</button>
+<div id="tnotes">
+  <b>Для мами</b>
+  <p><b>Повторення за днями:</b> у картках кнопки «I know it» / «Not yet». Слово, яке Ілля знає, повертається через 1, потім 3, потім 7 днів; «Not yet» — завтра. Кнопка «Today» збирає слова на сьогодні з усіх юнітів.</p>
+  <p><b>Картинки:</b> поклади фото в <code>img/words/</code> з назвою слова маленькими латинськими літерами через дефіс: <code>curly.jpg</code>, <code>living-room.jpg</code>, <code>take-the-dog-for-a-walk.jpg</code>. Якщо фото немає, картка показує лише слово.</p>
+  <p><b>Ігри без екрана:</b> мама каже українське слово — Ілля показує жестом і називає англійською; «Що зникло?» — 6 карток на столі, одну ховаємо.</p>
+</div>
+
+<script src="js/course-data.js"></script>
+<script>
+  const C = window.COURSE;
+  const UNITS = Object.keys(C.words);
+  const MODES = [
+    ["cards","Cards","Картки"],["pairs","Pairs","Пари"],["gaps","Gaps","Пропуски"],
+    ["test","Test","Тест"],["dict","Dictation","Диктант"],["mine","My List","Мої складні слова"],["today","Today","Повторити сьогодні"]
+  ];
+  let unit = store.get('wb-unit', UNITS[3] || UNITS[0]);
+  let mode = 'cards';
+  const hard = store.get('hard', {});           // { "3|curly": true }
+  const boxes = store.get('boxes', {});         // { "3|curly": {b:1, due:"2027-01-05"} }
+
+  const today = () => new Date().toISOString().slice(0, 10);
+  const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+  const W = (u, w) => ({ unit: u, en: w[0], uk: w[1], ex: w[2], key: u + '|' + w[0] });
+  const unitWords = u => C.words[u].list.map(w => W(u, w));
+  const allWords = () => UNITS.flatMap(unitWords);
+  const dueWords = () => allWords().filter(w => boxes[w.key] && boxes[w.key].due <= today());
+  const img = w => `<img src="img/words/${slug(w.en)}.jpg" alt="" onerror="this.remove()">`;
+  const sayBtn = t => `<button class="say" onclick="event.stopPropagation();say(${JSON.stringify(t)})" title="Listen">🔊</button>`;
+
+  function drawUnits() {
+    document.getElementById('units').innerHTML = UNITS.map(u =>
+      `<button class="chip ${u === unit ? 'on' : ''}" data-u="${u}">${u === '0' ? 'Start' : 'Unit ' + u} · ${C.words[u].title}</button>`).join('');
+    document.querySelectorAll('.chip').forEach(b => b.onclick = () => { unit = b.dataset.u; store.set('wb-unit', unit); drawUnits(); go(mode); });
+  }
+  function drawModes() {
+    const n = dueWords().length;
+    document.getElementById('modes').innerHTML = MODES.map(m =>
+      `<button class="mode ${m[0] === mode ? 'on' : ''} ${m[0] === 'today' && n ? 'due' : ''}" data-m="${m[0]}" title="${m[2]}">${m[1]}${m[0] === 'today' && n ? ' (' + n + ')' : ''}</button>`).join('');
+    document.querySelectorAll('.mode').forEach(b => b.onclick = () => go(b.dataset.m));
+  }
+  function go(m) { mode = m; drawModes(); ({ cards, pairs, gaps, test, dict, mine, today: todayMode })[m](); }
+  const P = () => document.getElementById('panel');
+
+  /* 1. Cards */
+  function cards(words) {
+    words = words || unitWords(unit); let i = 0;
+    const show = () => {
+      const w = words[i];
+      P().innerHTML = `<h2>${mode === 'today' ? 'Today' : 'Cards'}</h2><p class="hint">Тапни картку, щоб побачити переклад. Послухай і повтори.</p>
+        <div class="card-wrap" id="cw"><div class="card" id="cd">
+          <div class="face front">${img(w)}<div class="w">${w.en}</div></div>
+          <div class="face back"><div class="tr">${w.uk}</div><div class="ex">${w.ex}</div></div></div></div>
+        <div class="row">${sayBtn(w.en)}${sayBtn(w.ex).replace('🔊', '💬')}</div>
+        <div class="row"><button class="btn light" id="prev">← Back</button>
+          <button class="btn" id="know">I know it ✓</button><button class="btn coral" id="nope">Not yet ✗</button>
+          <button class="btn light" id="next">Next →</button></div>
+        <div class="row"><button class="btn light" id="add">${hard[w.key] ? '★ In My List' : '☆ Add to My List'}</button></div>
+        <p class="counter">${i + 1} / ${words.length}</p>`;
+      document.getElementById('cw').onclick = () => document.getElementById('cd').classList.toggle('flip');
+      document.getElementById('prev').onclick = () => { i = (i - 1 + words.length) % words.length; show(); };
+      document.getElementById('next').onclick = () => { i = (i + 1) % words.length; show(); };
+      document.getElementById('add').onclick = () => { hard[w.key] = !hard[w.key]; if (!hard[w.key]) delete hard[w.key]; store.set('hard', hard); show(); };
+      const rate = ok => {
+        const b = boxes[w.key] ? boxes[w.key].b : 0;
+        const nb = ok ? Math.min(b + 1, 3) : 0;
+        boxes[w.key] = { b: nb, due: addDays([1, 1, 3, 7][nb]) };
+        if (!ok) { hard[w.key] = true; store.set('hard', hard); }
+        store.set('boxes', boxes); drawModes();
+        if (ok) say('Great!');
+        i = (i + 1) % words.length; show();
+      };
+      document.getElementById('know').onclick = () => rate(true);
+      document.getElementById('nope').onclick = () => rate(false);
+      say(w.en);
+    };
+    if (!words.length) { P().innerHTML = '<h2>Nothing here yet</h2><p class="hint">Тут поки порожньо.</p>'; return; }
+    show();
+  }
+
+  /* 2. Pairs */
+  function pairs() {
+    const words = shuffle(unitWords(unit)).slice(0, 6);
+    const left = shuffle(words.map(w => ({ id: w.key, t: w.en })));
+    const right = shuffle(words.map(w => ({ id: w.key, t: w.uk })));
+    let sel = null, found = 0;
+    P().innerHTML = `<h2>Pairs</h2><p class="hint">Знайди пари: англійське слово і переклад.</p>
+      <div class="pairs">${left.map((l, k) => `<div class="tile" data-id="${l.id}" data-side="L">${l.t}</div><div class="tile" data-id="${right[k].id}" data-side="R">${right[k].t}</div>`).join('')}</div>
+      <div class="fb" id="fb"></div><div class="row"><button class="btn light" onclick="pairs()">New pairs ↻</button></div>`;
+    document.querySelectorAll('.tile').forEach(t => t.onclick = () => {
+      if (t.classList.contains('ok')) return;
+      if (t.dataset.side === 'L') say(t.textContent);
+      if (!sel || sel.dataset.side === t.dataset.side) { document.querySelectorAll('.tile.sel').forEach(x => x.classList.remove('sel')); sel = t; t.classList.add('sel'); return; }
+      if (sel.dataset.id === t.dataset.id) {
+        [sel, t].forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); }); found++;
+        if (found === words.length) { document.getElementById('fb').textContent = 'Super! All pairs! 🎉'; say('Super!'); }
+      } else { [sel, t].forEach(x => { x.classList.add('bad'); setTimeout(() => x.classList.remove('bad', 'sel'), 400); }); }
+      sel = null;
+    });
+  }
+
+  /* 3. Gaps */
+  function gaps() {
+    const pool = unitWords(unit).filter(w => w.ex.toLowerCase().includes(w.en.toLowerCase()));
+    const qs = shuffle(pool).slice(0, 8); let i = 0, score = 0;
+    const ask = () => {
+      if (i >= qs.length) { P().innerHTML = `<h2>Gaps</h2><p class="score">${score} / ${qs.length} ⭐</p><div class="row"><button class="btn" onclick="gaps()">Again ↻</button></div>`; return; }
+      const w = qs[i];
+      const re = new RegExp(w.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      const opts = shuffle([w, ...shuffle(unitWords(unit).filter(x => x.key !== w.key)).slice(0, 2)]);
+      P().innerHTML = `<h2>Gaps</h2><p class="hint">Яке слово пропущене? Обери й послухай речення.</p>
+        <div class="q">${w.ex.replace(re, '<span class="gap">&nbsp;</span>')}</div>
+        <div class="opts">${opts.map(o => `<button class="opt" data-k="${o.key}">${o.en}</button>`).join('')}</div>
+        <p class="counter">${i + 1} / ${qs.length}</p>`;
+      document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        const ok = b.dataset.k === w.key; b.classList.add(ok ? 'ok' : 'bad');
+        if (ok) { score++; say(w.ex); setTimeout(() => { i++; ask(); }, 1400); }
+      });
+    };
+    ask();
+  }
+
+  /* 4. Test */
+  function test() {
+    const qs = shuffle(unitWords(unit)).slice(0, 10); let i = 0, score = 0;
+    const ask = () => {
+      if (i >= qs.length) { P().innerHTML = `<h2>Test</h2><p class="score">${score} / ${qs.length} ⭐</p><div class="row"><button class="btn" onclick="test()">Again ↻</button></div>`; return; }
+      const w = qs[i];
+      const opts = shuffle([w, ...shuffle(allWords().filter(x => x.key !== w.key && x.unit === w.unit)).slice(0, 3)]);
+      P().innerHTML = `<h2>Test</h2><p class="hint">Як це англійською? Перша відповідь рахується.</p>
+        <div class="q">${w.uk}</div>
+        <div class="opts">${opts.map(o => `<button class="opt" data-k="${o.key}">${o.en}</button>`).join('')}</div>
+        <p class="counter">${i + 1} / ${qs.length}</p>`;
+      let first = true;
+      document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        const ok = b.dataset.k === w.key; b.classList.add(ok ? 'ok' : 'bad');
+        if (!ok && first) { hard[w.key] = true; store.set('hard', hard); }
+        if (ok) { if (first) score++; say(w.en); setTimeout(() => { i++; ask(); }, 900); }
+        first = false;
+      });
+    };
+    ask();
+  }
+
+  /* 5. Dictation */
+  function dict() {
+    const qs = shuffle(unitWords(unit)).slice(0, 8); let i = 0, score = 0;
+    const ask = () => {
+      if (i >= qs.length) { P().innerHTML = `<h2>Dictation</h2><p class="score">${score} / ${qs.length} ⭐</p><div class="row"><button class="btn" onclick="dict()">Again ↻</button></div>`; return; }
+      const w = qs[i]; let tries = 0;
+      P().innerHTML = `<h2>Dictation</h2><p class="hint">Послухай і напиши слово. Риски показують, скільки букв.</p>
+        <div class="row">${sayBtn(w.en)}<button class="btn light" id="slow">🐢 Slow</button></div>
+        <p class="letters">${w.en.replace(/[a-z]/gi, '_ ')}</p>
+        <div class="row"><input class="type" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="row"><button class="btn" id="chk">Check</button><button class="btn light" id="hint">Hint</button><button class="btn light" id="skip">Show</button></div>
+        <div class="fb" id="fb"></div><p class="counter">${i + 1} / ${qs.length}</p>`;
+      const inp = document.getElementById('inp'), fb = document.getElementById('fb'); inp.focus(); say(w.en);
+      document.getElementById('slow').onclick = () => say(w.en, 0.5);
+      const check = () => {
+        const ok = inp.value.trim().toLowerCase() === w.en.toLowerCase();
+        if (ok) { if (!tries) score++; fb.textContent = 'Yes! ' + w.en + ' — ' + w.uk; say('Yes!'); setTimeout(() => { i++; ask(); }, 1300); }
+        else { tries++; fb.textContent = 'Try again 🙂'; hard[w.key] = true; store.set('hard', hard); }
+      };
+      document.getElementById('chk').onclick = check;
+      inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+      document.getElementById('hint').onclick = () => { tries++; inp.value = w.en.slice(0, Math.min(w.en.length, (inp.value.length || 0) + 1)); inp.focus(); };
+      document.getElementById('skip').onclick = () => { tries++; fb.textContent = w.en + ' — ' + w.uk; setTimeout(() => { i++; ask(); }, 1800); };
+    };
+    ask();
+  }
+
+  /* 6. My List */
+  function mine() {
+    const list = allWords().filter(w => hard[w.key]);
+    P().innerHTML = `<h2>My List</h2><p class="hint">Мої складні слова з усіх юнітів. Тут вони зберігаються, доки не вивчиш.</p>
+      ${list.length ? `<div class="row"><button class="btn" id="prac">Practise these cards</button></div>
+      <div class="list">${list.map(w => `<div>${sayBtn(w.en)}<b>${w.en}</b><span>${w.uk}</span>
+        <button class="btn light" style="padding:4px 10px;font-size:.9rem" data-k="${w.key}">✓ learnt</button></div>`).join('')}</div>`
+      : '<p>Поки порожньо. Додавай слова кнопкою «Add to My List» у картках.</p>'}`;
+    const p = document.getElementById('prac'); if (p) p.onclick = () => cards(list);
+    document.querySelectorAll('.list .btn').forEach(b => b.onclick = () => { delete hard[b.dataset.k]; store.set('hard', hard); mine(); });
+  }
+
+  /* 7. Today */
+  function todayMode() {
+    const list = dueWords();
+    if (!list.length) { P().innerHTML = '<h2>Today</h2><p class="hint">На сьогодні все повторено! Слова з\'являться тут, коли настане їхній день.</p>'; return; }
+    cards(shuffle(list));
+  }
+
+  drawUnits(); go('cards');
+</script>
+</body>
+</html>
