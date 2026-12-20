@@ -96,6 +96,7 @@
     ["test","Test","Тест"],["dict","Dictation","Диктант"],["mine","My List","Мої складні слова"],["today","Today","Повторити сьогодні"]
   ];
   let unit = store.get('wb-unit', UNITS[3] || UNITS[0]);
+  try { const q = new URLSearchParams(location.search).get('u'); if (q && C.words[q]) unit = q; } catch (e) {}
   let mode = 'cards';
   const hard = store.get('hard', {});           // { "3|curly": true }
   const boxes = store.get('boxes', {});         // { "3|curly": {b:1, due:"2027-01-05"} }

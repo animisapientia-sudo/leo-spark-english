@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castle Quest · Winter review 1 · Leo & Spark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1f2a5c; --night2:#2b3a7a; --gold:#f4b400; --gold2:#ffd866; --parch:#fff6e0;
+    --teal:#21b6a8; --red:#e85d75; --green:#4caf50; --ink:#1d2340; --muted:#6a6f8f; --line:#e6dcc0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:'Andika',sans-serif;color:var(--ink);background:
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 24px,
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 24px,
+      linear-gradient(180deg,#e9ecfb,#f8f3e6);
+      display:flex;flex-direction:column;min-height:100vh}
+  h1,h2,h3,.gf{font-family:'Grandstander',cursive}
+  /* top bar */
+  .top{background:var(--night);color:#fff;padding:10px 18px 8px;position:sticky;top:0;z-index:20;box-shadow:0 3px 0 var(--gold)}
+  .row1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand h1{margin:0;font-size:1.5rem;color:var(--gold2)}
+  .brand small{display:block;color:#c9cff0;font-size:.82rem}
+  .tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .tool{background:#fff;color:var(--ink);border:none;border-radius:10px;padding:6px 11px;font-family:'Andika';font-weight:700;cursor:pointer;box-shadow:0 3px 0 #9aa3d6;font-size:.92rem}
+  .tool.keys{background:var(--gold);box-shadow:0 3px 0 #b07f00}
+  .dots{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .dot{width:34px;height:30px;border-radius:8px;border:none;background:var(--night2);color:#c9cff0;font-family:'Grandstander';cursor:pointer;position:relative}
+  .dot.done{background:var(--teal);color:#fff}
+  .dot.cur{background:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  /* page */
+  main{flex:1;width:min(1100px,100%);margin:0 auto;padding:18px 18px 100px}
+  .page{display:none}
+  .page.show{display:block;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  .head{background:#fff;border:3px solid var(--night);border-radius:18px;padding:14px 18px;display:flex;gap:14px;box-shadow:5px 5px 0 var(--night);margin-bottom:16px;background-image:linear-gradient(90deg,#fff 70%,#fdf3d6)}
+  .num{flex:none;width:54px;height:54px;border-radius:14px;background:var(--gold);display:grid;place-items:center;font-family:'Grandstander';font-size:1.6rem;border:3px solid var(--night)}
+  .kicker{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .head h2{margin:2px 0 4px;font-size:1.6rem;line-height:1.15}
+  .uk{font-style:italic;color:#4a4f73;margin:0}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .tag{background:#eef0ff;border-radius:8px;padding:2px 8px;font-size:.8rem;font-weight:700;color:var(--night2)}
+  .card{background:#fff;border:3px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+  .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .btn{border:none;border-radius:12px;padding:9px 16px;font-family:'Grandstander';font-size:1.05rem;cursor:pointer;background:var(--teal);color:#fff;box-shadow:0 4px 0 #13786f}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #13786f}
+  .btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b07f00}
+  .btn.red{background:var(--red);box-shadow:0 4px 0 #a83850}
+  .btn.light{background:#fff;color:var(--night);border:2px solid var(--night);box-shadow:0 4px 0 var(--night)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .say{border:none;background:var(--gold2);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.1rem;flex:none}
+  .fb{min-height:26px;font-weight:700;margin-top:8px}
+  .ok{color:var(--green)} .no{color:var(--red)}
+  /* photo slot */
+  .ph{position:relative;background:repeating-linear-gradient(45deg,#f3ecd6 0 10px,#fbf6e8 10px 20px);border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#8a7f5c;font-weight:700;text-align:center}
+  .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .ph span{padding:6px;font-size:.85rem}
+  /* bottom bar */
+  .bottom{position:fixed;left:0;right:0;bottom:0;background:var(--night);display:flex;align-items:center;justify-content:space-between;padding:10px 18px;z-index:20;box-shadow:0 -3px 0 var(--gold)}
+  .bottom .where{color:#dfe3ff;font-weight:700;text-align:center;flex:1;padding:0 10px}
+  /* side panels */
+  .panel{display:none;position:fixed;right:14px;top:110px;width:min(420px,94vw);max-height:72vh;overflow:auto;background:#fff;border:3px solid var(--night);border-radius:16px;padding:14px 16px;z-index:30;box-shadow:6px 6px 0 var(--night)}
+  .panel.show{display:block}
+  .panel h3{margin:0 0 6px}
+  .panel .x{float:right;border:none;background:none;font-size:1.3rem;cursor:pointer}
+  .panel li{margin:4px 0}
+  .toc a{display:block;padding:5px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+  .toc a:hover{background:#f1f2ff}
+  /* specific */
+  .cando li{margin:6px 0;font-size:1.1rem}
+  .spark{width:120px;float:right;margin:0 0 6px 10px;cursor:pointer}
+  .reveal{position:relative;width:100%;aspect-ratio:4/3;max-width:480px;border-radius:14px;overflow:hidden;border:3px solid var(--night)}
+  .reveal .ph{position:absolute;inset:0;border-radius:0}
+  .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+  .tiles div{transition:opacity .4s}
+  .tiles div.gone{opacity:0}
+  .score{font-family:'Grandstander';font-size:1.3rem}
+  .wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+  .rw{border:3px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:1.5rem;font-weight:700;background:#fff}
+  .rw .mk{display:flex;gap:4px;justify-content:center;margin-top:6px}
+  .rw .mk button{border:2px solid #ccc;background:#fff;border-radius:8px;width:36px;height:30px;cursor:pointer;font-size:1rem}
+  .rw.yes{border-color:var(--green);background:#eef9ee} .rw.nope{border-color:var(--red);background:#fff0f2}
+  .stage-t{font-family:'Grandstander';margin:12px 0 6px;color:var(--night2)}
+  .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:520px}
+  .n{font-family:'Grandstander';font-size:1.7rem;border:3px solid var(--night);border-radius:12px;background:#fff;padding:10px 0;cursor:pointer}
+  .n.ok{background:#e6f7ea;border-color:var(--green)} .n.no{background:#ffe8ec;border-color:var(--red)}
+  .rule{border:3px solid var(--teal);border-radius:14px;padding:12px 14px;background:#ecfbf9}
+  .rule b{color:#0d6e66}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .col{border:3px dashed #b9c0e6;border-radius:14px;min-height:150px;padding:8px;background:#f8f9ff;cursor:pointer}
+  .col h4{margin:0 0 6px;font-family:'Grandstander';text-align:center}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{border:2px solid var(--night);border-radius:10px;padding:6px 10px;background:#fff;cursor:pointer;font-weight:700}
+  .chip.sel{background:var(--gold2)} .chip.ok{border-color:var(--green);background:#eaf8ea;cursor:default} .chip.bad{border-color:var(--red);animation:sh .3s}
+  @keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .gap select{font-family:'Andika';font-size:1.05rem;padding:3px 6px;border-radius:8px;border:2px solid var(--night2)}
+  .gapline{font-size:1.25rem;margin:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .gapline .ph{width:90px;height:68px;flex:none}
+  .days{display:flex;flex-wrap:wrap;gap:8px}
+  .slots{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:8px;border:3px dashed #b9c0e6;border-radius:12px;margin:10px 0;background:#f8f9ff}
+  .flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .fc{perspective:900px;height:210px;cursor:pointer}
+  .fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .fc.on .fci{transform:rotateY(180deg)}
+  .fs{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:3px solid var(--night);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;gap:6px;text-align:center}
+  .fs .ph{width:100%;height:120px}
+  .fs.b{transform:rotateY(180deg);background:#fdf3d6}
+  .fs b{font-size:1.15rem}
+  .addl{border:none;background:#eef0ff;border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-family:'Andika'}
+  .before{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 2px}
+  .bw{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;text-align:center;cursor:pointer}
+  .bw small{display:block;color:var(--muted);font-style:italic}
+  .story p{font-size:1.25rem;line-height:1.6;margin:6px 0;display:flex;gap:8px;align-items:flex-start}
+  .story .w{cursor:pointer;border-radius:6px;padding:0 2px}
+  .story .w.hit{background:var(--gold2)}
+  .story .w.miss{background:#ffd6de}
+  .tf{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:1.15rem;flex-wrap:wrap}
+  .tf button{border:2px solid var(--night);background:#fff;border-radius:10px;padding:4px 12px;font-weight:700;cursor:pointer}
+  .tf button.ok{background:#e6f7ea;border-color:var(--green)} .tf button.no{background:#ffe8ec;border-color:var(--red)}
+  .uns{border:3px solid var(--line);border-radius:14px;padding:10px;margin:10px 0}
+  .write{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:1.25rem;margin:10px 0}
+  .write input{font-family:'Andika';font-size:1.15rem;padding:6px 10px;border-radius:10px;border:2px solid var(--night2);min-width:280px}
+  /* board */
+  .board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:620px}
+  .cell{position:relative;aspect-ratio:1;border-radius:12px;border:3px solid var(--night);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:.72rem;font-weight:700;overflow:hidden}
+  .cell .ph{position:absolute;inset:0;border-radius:0}
+  .cell .lbl{position:relative;background:rgba(255,255,255,.85);width:100%;text-align:center;padding:1px 0}
+  .cell.sp{background:var(--gold2);justify-content:center;font-size:1.6rem}
+  .cell .cn{position:absolute;left:4px;top:2px;font-family:'Grandstander';font-size:.8rem;z-index:2}
+  .tok{position:absolute;width:24px;height:24px;border-radius:50%;border:3px solid #fff;z-index:3;top:4px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+  .tok.a{background:var(--teal);right:4px} .tok.b{background:var(--red);right:30px}
+  .die{font-size:2.6rem;font-family:'Grandstander';width:70px;height:70px;border-radius:14px;border:3px solid var(--night);display:grid;place-items:center;background:#fff}
+  .q{background:#fff6dc;border:3px solid var(--gold);border-radius:14px;padding:12px;font-size:1.2rem;min-height:70px}
+  .faces button{font-size:1.8rem;border:2px solid #ddd;background:#fff;border-radius:12px;padding:2px 8px;cursor:pointer}
+  .faces button.on{border-color:var(--teal);background:#e6faf8}
+  .hidden{display:none}
+  /* detective */
+  .det{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+  @media(max-width:900px){.det{grid-template-columns:1fr}}
+  .scene{position:sticky;top:120px;border:3px solid var(--night);border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:3/2}
+  .scene img{width:100%;height:100%;object-fit:cover;display:block}
+  .scene .fallback{position:absolute;inset:0;background:linear-gradient(#cfe8ff,#e8f5d8)}
+  .zone{position:absolute;border:3px dashed transparent;border-radius:14px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+  .scene.noimg .zone{border-color:#1f2a5c55;background:#ffffffcc}
+  .scene.show-zones .zone{border-color:var(--red)}
+  .zone .zl{font-weight:700;font-size:.85rem;text-align:center;padding:4px;line-height:1.2}
+  .scene:not(.noimg) .zone .zl{display:none}
+  .zone.x{background:rgba(60,60,80,.55)!important}
+  .zone.x::after{content:"✗";position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;color:#fff;font-weight:700}
+  .zone.win{border-color:var(--gold)!important;box-shadow:0 0 0 4px var(--gold) inset}
+  .file{background:#f6ecd2;border:3px solid #d9c08a;border-radius:16px;padding:14px 16px;font-family:'Courier New',monospace}
+  .file h3{font-family:'Courier New',monospace;letter-spacing:.06em;margin:0 0 6px}
+  .clue{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;display:flex;gap:8px;align-items:center;font-size:1.1rem}
+  .clue .n{font-family:'Grandstander';background:var(--night);color:#fff;border-radius:8px;padding:0 8px;font-size:1rem;border:none}
+  .clue small{display:block;color:var(--muted);font-style:italic}
+  .evidence{width:100%;aspect-ratio:4/3;border:3px solid var(--gold);border-radius:14px;background-repeat:no-repeat;background-size:300%;margin-top:8px;display:grid;place-items:center;font-weight:700;color:#8a7f5c;background-color:#fbf6e8}
+  /* grammar for mum */
+  #grammar{width:min(760px,96vw);right:50%;transform:translateX(50%);top:90px;max-height:80vh}
+  .gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+  .gtabs button{border:2px solid var(--night);background:#fff;border-radius:10px;padding:4px 10px;font-weight:700;cursor:pointer;font-family:'Andika'}
+  .gtabs button.on{background:var(--night);color:#fff}
+  .gsec{display:none} .gsec.on{display:block}
+  .gsec h4{font-family:'Grandstander';margin:12px 0 4px;color:var(--night2)}
+  .gsec table{border-collapse:collapse;width:100%;margin:6px 0}
+  .gsec td,.gsec th{border:1px solid #dcd3b8;padding:5px 8px;text-align:left;vertical-align:top}
+  .gsec th{background:#fdf3d6}
+  .gsec .bad{color:var(--red)} .gsec .good{color:var(--green);font-weight:700}
+  .gsec .tip{background:#ecfbf9;border-left:4px solid var(--teal);padding:6px 10px;border-radius:6px;margin:8px 0}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="row1">
+    <div class="brand">
+      <div id="sparkMini" style="width:44px"></div>
+      <div><h1>Castle Quest</h1><small>Winter review · Lesson 1 · Units 0–1: Meet the Explorers + My week</small></div>
+    </div>
+    <div class="tools">
+      <button class="tool" data-panel="toc">📚 Зміст</button>
+      <button class="tool keys" id="keysBtn">🔑 <span id="keys">0</span></button>
+      <button class="tool" data-panel="rules">📝 Rule Card</button>
+      <button class="tool" data-panel="mylist">📒 My List (<span id="mlc">0</span>)</button>
+      <button class="tool" data-panel="grammar">📘 Граматика</button>
+      <button class="tool" data-panel="teacher">🍎 Для мами</button>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<main id="main">
+
+<!-- 1 -->
+<section class="page" data-title="Castle gate: today I can…">
+  <div class="head"><div class="num">1</div><div>
+    <div class="kicker">Castle gate · Start</div>
+    <h2>Welcome to the castle! Today I can…</h2>
+    <p class="uk">Ласкаво просимо до замку! Leo і Spark проведуть тебе кімнатами. У кожній кімнаті — завдання і золотий ключ 🔑.</p>
+    <div class="tags"><span class="tag">👂 Listening</span><span class="tag">🗣 Speaking</span><span class="tag">🧠 Learning to learn</span></div>
+  </div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="spark" id="sparkBig" title="Tap me!"></div>
+      <h3 style="margin-top:0">Today I can… <span class="uk" style="font-size:.9rem">/ Сьогодні я зможу…</span></h3>
+      <ul class="cando">
+        <li>count from 11 to 20 — <i>eleven, twelve…</i></li>
+        <li>say what I can and can't do — <i>I can swim. I can't fly.</i></li>
+        <li>say the days of the week — <i>Monday, Tuesday…</i></li>
+        <li>talk about my week — <i>On Saturdays I ride a bike.</i></li>
+        <li>read a story about Leo and Spark</li>
+      </ul>
+      <div class="btns"><button class="btn gold" onclick="say('Hi! I am Spark. Welcome to my castle! Let\'s go!')">🔊 Spark says hi</button></div>
+    </div>
+    <div class="card" style="background:#fdf3d6;border-color:var(--gold)">
+      <h3 style="margin-top:0">💡 Fun fact</h3>
+      <p style="font-size:1.15rem">The biggest castle in the world is Malbork Castle in Poland. It has got more than 100 rooms!</p>
+      <p class="uk">Найбільший замок у світі — Мальборк у Польщі. У ньому понад 100 кімнат!</p>
+      <div class="btns"><button class="btn light" onclick="say('The biggest castle in the world is Malbork Castle in Poland. It has got more than one hundred rooms!')">🔊 Listen</button></div>
+      <p style="margin-top:14px"><b>Question:</b> How many rooms has your home got?</p>
+      <p class="uk">Скільки кімнат у твоєму домі? Відповідай англійською: <i>My home has got … rooms.</i></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="page" data-title="Warm-up: picture reveal">
+  <div class="head"><div class="num">2</div><div>
+    <div class="kicker">Hall · Warm-up</div>
+    <h2>What's behind the bricks?</h2>
+    <p class="uk">Мама натискає «Open a brick». Хто швидше назве слово англійською? Що менше відкритих цеглинок — то більше балів!</p>
+    <div class="tags"><span class="tag">📚 Vocabulary</span><span class="tag">🗣 Speaking</span><span class="tag">🎭 Fun</span></div>
+  </div></div>
+  <div class="grid2">
+    <div><div class="reveal" id="rv"><div class="ph" id="rvPh"></div><div class="tiles" id="rvTiles"></div></div></div>
+    <div class="card">
+      <div class="score">Points now: <span id="rvPts">5</span> ⭐</div>
+      <p>Picture <span id="rvN">1</span> / <span id="rvT">6</span></p>
+      <div class="btns">
+        <button class="btn" id="rvOpen">🧱 Open a brick</button>
+        <button class="btn gold" id="rvSaid">✅ Said it!</button>
+        <button class="btn light" id="rvShow">👀 Show</button>
+        <button class="btn light" id="rvNext">Next picture ▶</button>
+      </div>
+      <div class="fb" id="rvFb"></div>
+      <p class="score" style="margin-top:12px">Total: <span id="rvTotal">0</span> ⭐</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="page" data-title="Reading check">
+  <div class="head"><div class="num">3</div><div>
+    <div class="kicker">Library · Reading check</div>
+    <h2>Read the magic words!</h2>
+    <p class="uk">Прочитай кожне слово вголос сам, по звуках. Мама ставить ✓ або ✗. Не поспішай — це перевірка для мами, а не контрольна.</p>
+    <div class="tags"><span class="tag">📖 Reading</span><span class="tag">🔤 Phonics</span></div>
+  </div></div>
+  <div class="card" id="rc"></div>
+  <div class="card">
+    <h3 style="margin-top:0">👽 Real or alien?</h3>
+    <p class="uk">Прочитай слово. Це справжнє англійське слово чи вигадане «інопланетне»?</p>
+    <div id="alien" class="chips"></div>
+    <div class="fb" id="alFb"></div>
+  </div>
+  <div class="card" style="background:#ecfbf9;border-color:var(--teal)">
+    <button class="btn" id="rcRes">📊 Result for Mum</button>
+    <div id="rcOut" class="fb"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="page" data-title="Numbers 11–20">
+  <div class="head"><div class="num">4</div><div>
+    <div class="kicker">Treasure room · Numbers</div>
+    <h2>Listen and tap the number</h2>
+    <p class="uk">Натисни «Listen», послухай число й натисни на нього. 10 чисел — 10 монеток скарбу!</p>
+    <div class="tags"><span class="tag">👂 Listening</span><span class="tag">🔢 Numbers</span></div>
+  </div></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="nums" id="nums"></div>
+      <div class="btns"><button class="addl" onclick="openGrammar('num')">📘 Довідка для мами</button><button class="btn gold" id="numPlay">🔊 Listen</button><button class="btn light" id="numAgain">↻ Again</button></div>
+      <div class="fb" id="numFb"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Then: your turn!</h3>
+      <p>Mum points at a number — you say it. Then swap!</p>
+      <p class="uk">Мама показує число — ти називаєш. Потім мінятеся ролями: ти показуєш, мама називає (і іноді помиляється — злови її!).</p>
+      <p class="score">Score: <span id="numScore">0</span> / 10</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="page" data-title="Grammar: have got / has got">
+  <div class="head"><div class="num">5</div><div>
+    <div class="kicker">Armoury · Grammar</div>
+    <h2>Have got or has got?</h2>
+    <p class="uk">Спершу розклади речення по двох скринях. Потім подивись на правило — ти його вже знайшов сам!</p>
+    <div class="tags"><span class="tag">🧩 Grammar</span><span class="tag">🧠 Thinking</span></div>
+  </div></div>
+  <div class="card">
+    <p class="uk">Натисни на речення, потім на скриню.</p>
+    <div class="chips" id="hgChips"></div>
+    <div class="cols">
+      <div class="col" data-c="have"><h4>📦 have got</h4><div class="chips"></div></div>
+      <div class="col" data-c="has"><h4>🎁 has got</h4><div class="chips"></div></div>
+    </div>
+    <div class="fb" id="hgFb"></div>
+  </div>
+  <div class="rule hidden" id="hgRule">
+    <p style="margin:0 0 6px;font-size:1.15rem"><b>I / you / we / they</b> → <b>have got</b> · <b>he / she / it</b> → <b>has got</b></p>
+    <p style="margin:0">Spark <b>has got</b> wings. Leo and I <b>have got</b> a kite. · Short: I've got / he's got</p>
+    <p class="uk" style="margin-top:6px">Він / вона / воно → has. Усі інші → have. Як «має» і «мають». <button class="addl" onclick="openGrammar('hg')">📘 Довідка для мами</button></p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="page" data-title="Grammar: can / can't">
+  <div class="head"><div class="num">6</div><div>
+    <div class="kicker">Tower · Grammar</div>
+    <h2>What can Spark do?</h2>
+    <p class="uk">Подивись на картинку і вибери слово. Потім скажи про себе: <i>I can… / I can't…</i></p>
+    <div class="tags"><span class="tag">🧩 Grammar</span><span class="tag">🗣 Speaking</span></div>
+  </div></div>
+  <div class="rule" style="margin-bottom:12px">
+    <p style="margin:0;font-size:1.1rem">Spark <b>can</b> fly. Leo <b>can't</b> fly. → <b>can / can't + дієслово</b> (без to, без -s)</p>
+    <p class="uk" style="margin:4px 0 0">✂️ can't = cannot. Не кажемо: <s>He cans</s>, <s>He can to fly</s>. <button class="addl" onclick="openGrammar('can')">📘 Довідка для мами</button></p>
+  </div>
+  <div class="card" id="gaps"></div>
+  <div class="btns"><button class="btn" id="gapChk">✅ Check</button><button class="btn light" id="gapShow">👀 Show</button></div>
+  <div class="fb" id="gapFb"></div>
+  <div class="card" style="margin-top:12px">
+    <h3 style="margin-top:0">🗣 Your turn</h3>
+    <p>Say 3 things you <b>can</b> do and 2 things you <b>can't</b> do. Then ask Mum: <i>Can you … ?</i></p>
+    <p class="uk">Скажи 3 речення з can і 2 з can't. Потім запитай маму: Can you…? Вона відповідає: Yes, I can. / No, I can't.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="page" data-title="Days of the week">
+  <div class="head"><div class="num">7</div><div>
+    <div class="kicker">Clock tower · Days</div>
+    <h2>Put the days in order</h2>
+    <p class="uk">Натискай дні тижня по черзі, починаючи з Monday. Пам'ятай: дні тижня в англійській завжди з ВЕЛИКОЇ літери!</p>
+    <div class="tags"><span class="tag">📚 Vocabulary</span><span class="tag">✍️ Spelling</span></div>
+  </div></div>
+  <div class="card">
+    <div class="days" id="dayPool"></div>
+    <div class="slots" id="daySlots"></div>
+    <div class="btns"><button class="addl" onclick="openGrammar('days')">📘 Довідка для мами</button><button class="btn light" id="dayReset">↻ Again</button><button class="btn gold" id="daySay">🔊 Say all</button></div>
+    <div class="fb" id="dayFb"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">🔍 Which day is missing?</h3>
+    <p class="uk">Якого дня бракує? Напиши його з великої літери.</p>
+    <div class="write"><span id="missLine"></span><input id="missIn" placeholder="type here" autocomplete="off"><button class="btn" id="missChk">Check</button><button class="btn light" id="missNew">↻ New</button></div>
+    <div class="fb" id="missFb"></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="page" data-title="Free time: flip cards">
+  <div class="head"><div class="num">8</div><div>
+    <div class="kicker">Playroom · Vocabulary</div>
+    <h2>What do you do in your free time?</h2>
+    <p class="uk">Подивись на картинку, скажи англійською, потім переверни картку. Складні слова додай у «My List».</p>
+    <div class="tags"><span class="tag">📚 Vocabulary</span><span class="tag">🧠 My List</span></div>
+  </div></div>
+  <div class="flip" id="flips"></div>
+</section>
+
+<!-- 9 -->
+<section class="page" data-title="Story: Leo and Spark's week">
+  <div class="head"><div class="num">9</div><div>
+    <div class="kicker">Throne room · Reading</div>
+    <h2>Leo and Spark's busy week</h2>
+    <p class="uk">Спершу — нові слова. Потім читаємо історію: послухай речення 🔊 і прочитай його сам уголос.</p>
+    <div class="tags"><span class="tag">📖 Reading</span><span class="tag">👂 Listening</span><span class="tag">💛 Think, feel, grow</span></div>
+  </div></div>
+  <div class="card">
+    <b>Before you read</b> <span class="uk">/ Перед читанням (натисни, щоб послухати)</span>
+    <div class="before" id="before"></div>
+  </div>
+  <div class="grid2">
+    <div class="card story" id="story"></div>
+    <div>
+      <div class="ph" style="aspect-ratio:3/2;margin-bottom:12px;cursor:zoom-in" onclick="window.open('../../img/story/leo-spark-week.jpg','_blank')"><img src="../../img/story/leo-spark-week.jpg" alt="Leo and Spark's week" style="object-fit:contain" onerror="this.remove()"><span>📷 Картинка до історії<br><small>img/story/leo-spark-week.jpg</small></span></div>
+      <div class="card" style="background:#fdf3d6;border-color:var(--gold)">
+        <h3 style="margin-top:0">💛 Think, feel, grow</h3>
+        <p>Spark can't swim. He sits and watches. How does he feel? What can Leo do?</p>
+        <p class="uk">Spark не вміє плавати й лише дивиться. Як він почувається? Що може зробити Leo? А що ти не вмієш, але хочеш навчитися?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="page" data-title="Story: true or false?">
+  <div class="head"><div class="num">10</div><div>
+    <div class="kicker">Throne room · After reading</div>
+    <h2>True or false? Find the words!</h2>
+    <p class="uk">Правда чи ні? Якщо не пам'ятаєш — поглянь на історію ще раз.</p>
+    <div class="tags"><span class="tag">📖 Reading</span><span class="tag">🧠 Thinking</span></div>
+  </div></div>
+  <div class="card" id="tfs"></div>
+  <div class="card">
+    <h3 style="margin-top:0">🔎 Find the days</h3>
+    <p class="uk">Натисни в історії всі дні тижня. Скільки їх? Знайди всі!</p>
+    <div class="story" id="story2"></div>
+    <div class="fb" id="findFb"></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="page" data-title="Do you…? So do I!">
+  <div class="head"><div class="num">11</div><div>
+    <div class="kicker">Bridge · Grammar</div>
+    <h2>Make the questions</h2>
+    <p class="uk">Склади запитання з частинок. Потім постав його мамі! Якщо ти теж так робиш — скажи <b>So do I!</b>, якщо ні — <b>I don't.</b></p>
+    <div class="tags"><span class="tag">🧩 Grammar</span><span class="tag">🗣 Speaking</span></div>
+  </div></div>
+  <div class="rule" style="margin-bottom:12px">
+    <p style="margin:0;font-size:1.1rem"><b>Do you</b> play football on Saturdays? — <b>Yes, I do.</b> / <b>No, I don't.</b></p>
+    <p style="margin:4px 0 0">I go swimming on Mondays. — <b>So do I!</b> (я теж) / <b>I don't.</b> (а я ні) <button class="addl" onclick="openGrammar('do')">📘 Довідка для мами</button></p>
+  </div>
+  <div id="uns"></div>
+</section>
+
+<!-- 12 -->
+<section class="page" data-title="Writing: my week">
+  <div class="head"><div class="num">12</div><div>
+    <div class="kicker">Scriptorium · Writing</div>
+    <h2>My week</h2>
+    <p class="uk">Напиши 3 речення про свій тиждень. Пам'ятай: речення починається з великої літери, день тижня — теж з великої, в кінці — крапка.</p>
+    <div class="tags"><span class="tag">✍️ Writing</span></div>
+  </div></div>
+  <div class="card">
+    <b>Useful words</b> <span class="uk">/ Корисні слова</span>
+    <div class="chips" id="wWords"></div>
+  </div>
+  <div class="card">
+    <p class="uk">Зразок: <b>On Saturdays I ride a bike.</b></p>
+    <div id="wLines"></div>
+    <div class="btns"><button class="btn" id="wChk">✅ Check</button></div>
+    <div class="fb" id="wFb"></div>
+  </div>
+</section>
+
+<!-- 13 · Detective -->
+<section class="page" data-title="Detective: who took the key?">
+  <div class="head"><div class="num">13</div><div>
+    <div class="kicker">Castle yard · Reading &amp; thinking · has got / can</div>
+    <h2>Detective file: Who took the golden key? 🔎</h2>
+    <p class="uk">Хтось украв золотий ключ зі скрині! Читай підказки по одній і викреслюй на картинці тих, хто точно не злодій. Коли знаєш відповідь — натисни «I know!».</p>
+    <div class="tags"><span class="tag">📖 Reading</span><span class="tag">🧠 Thinking</span><span class="tag">🧩 has got · can</span></div>
+  </div></div>
+  <div class="det">
+    <div>
+      <div class="scene" id="scene"><img id="sceneImg" src="../../img/scenes/castle-detective.jpg" alt="Castle yard with six animals"></div>
+      <p class="uk" style="margin:6px 2px">Натискай на звіра, щоб викреслити його ✗ (ще раз — повернути).</p>
+    </div>
+    <div>
+      <div class="file">
+        <h3>📁 DETECTIVE FILE</h3>
+        <p style="margin:0">Oh no! Someone took the <b>golden key</b> from the treasure chest. Spark is a detective today. Who is the <b>thief</b>?</p>
+        <div class="btns" style="margin-top:6px"><button class="say" onclick="say('Oh no! Someone took the golden key from the treasure chest. Spark is a detective today. Who is the thief?')">🔊</button></div>
+        <p class="uk" style="font-family:Andika">Хтось забрав золотий ключ зі скрині зі скарбами. Сьогодні Spark — детектив. Хто злодій?</p>
+        <p style="margin:8px 0 2px"><b>Before you read:</b></p>
+        <div class="before" id="detBefore"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin:0">1 · Read a clue. Tap the animals that are NOT the thief ✗</h3>
+        <p class="uk">Читай підказку й викреслюй на картинці тих, хто не підходить.</p>
+        <div id="clues"></div>
+        <div class="btns"><button class="btn" id="nextClue">🔎 Next clue</button><button class="btn gold" id="iKnow">💡 I know!</button></div>
+        <div class="fb" id="detFb"></div>
+        <div id="evidence" class="hidden">
+          <div class="evidence" id="evImg">🔍 The golden key is in the owl's bag!</div>
+          <p><b>Look!</b> The golden key is in the owl's bag! 🔑</p>
+          <p class="uk">Поясни мамі, чому це сова: <i>It's the owl because it has got glasses and a book, and it can fly!</i></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · Case notes -->
+<section class="page" data-title="Detective: case notes">
+  <div class="head"><div class="num">14</div><div>
+    <div class="kicker">Castle yard · Writing</div>
+    <h2>Case notes</h2>
+    <p class="uk">Детектив записує все у справу. Подивись на картинку й допиши слова. Потім напиши 2 речення сам.</p>
+    <div class="tags"><span class="tag">✍️ Writing</span><span class="tag">🧩 has got · can</span></div>
+  </div></div>
+  <div class="det">
+    <div class="scene" id="scene2"><img src="../../img/scenes/castle-detective.jpg" alt="" onerror="this.closest('.scene').classList.add('noimg');this.remove()"></div>
+    <div>
+      <div class="card">
+        <b>Useful words</b> <span class="uk">/ Корисні слова</span>
+        <div class="chips" id="cnWords"></div>
+      </div>
+      <div class="card file" id="cnGaps"></div>
+      <div class="btns"><button class="btn" id="cnChk">✅ Check</button><button class="btn light" id="cnShow">👀 Show</button></div>
+      <div class="fb" id="cnFb"></div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">✍️ Your 2 sentences about Spark</h3>
+        <p class="uk">Напиши: що є у Spark (has got) і що він вміє (can). Велика літера + крапка!</p>
+        <div class="write"><input id="own1" placeholder="Spark has got …" autocomplete="off" spellcheck="false"></div>
+        <div class="write"><input id="own2" placeholder="Spark can …" autocomplete="off" spellcheck="false"></div>
+        <div class="btns"><button class="btn" id="ownChk">✅ Check</button></div>
+        <div class="fb" id="ownFb"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">🗣 Guess who!</h3>
+        <p>Describe one animal. Mum guesses! <i>It has got a blue hat. It can take photos. Who is it?</i></p>
+        <p class="uk">Опиши одного звіра двома реченнями — мама вгадує. Потім навпаки.</p>
+        <div class="btns"><button class="btn light" id="gwBtn">Answer ▸</button></div>
+        <div class="fb" id="gwFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="page" data-title="Board game">
+  <div class="head"><div class="num">15</div><div>
+    <div class="kicker">Castle yard · Game</div>
+    <h2>Castle board game</h2>
+    <p class="uk">Ілля проти мами! Кидай кубик, назви слово на клітинці, потім натисни «Question ▸» і відповідай повним реченням. Потім постав те саме запитання суперникові.</p>
+    <div class="tags"><span class="tag">🎲 Game</span><span class="tag">🗣 Speaking</span><span class="tag">🤝 Turn-taking</span></div>
+  </div></div>
+  <div class="grid2">
+    <div class="board" id="board"></div>
+    <div>
+      <div class="card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="die" id="die">🎲</div>
+          <div><button class="btn gold" id="roll">Roll!</button>
+          <p style="margin:6px 0 0">Turn: <b id="turn">Illya</b> <span class="uk">(🟢 Illya · 🔴 Mum)</span></p></div>
+        </div>
+      </div>
+      <div class="q" id="qBox">Roll the dice to start!</div>
+      <div class="btns"><button class="btn" id="qBtn">Question ▸</button></div>
+      <div class="card" style="margin-top:10px">
+        <b>Help</b>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li>I can … / I can't …</li><li>I've got … / I haven't got …</li>
+          <li>On Mondays I …</li><li>Yes, I do. / No, I don't. / So do I!</li>
+        </ul>
+        <p class="uk" style="margin-top:6px">⭐ — постав запитання мамі · ↩ — назад на 2 · 🎲 — кидай ще раз</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="page" data-title="Finish: can-do">
+  <div class="head"><div class="num">16</div><div>
+    <div class="kicker">Tower top · Finish</div>
+    <h2>Well done, explorer! What can you do now?</h2>
+    <p class="uk">Оціни себе чесно: 😃 — легко, 🙂 — майже, 🤔 — треба ще.</p>
+    <div class="tags"><span class="tag">🧠 Learning to learn</span></div>
+  </div></div>
+  <div class="grid2">
+    <div class="card" id="cando2"></div>
+    <div>
+      <div class="card" style="background:#fdf3d6;border-color:var(--gold);text-align:center">
+        <div class="score">Keys: <span id="keysEnd">0</span> 🔑</div>
+        <p id="endMsg"></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">🏠 Next time</h3>
+        <p>5 minutes with the Word Bank: Unit 1 · My week.</p>
+        <p class="uk">Удома: 5 хвилин карток у Word Bank. Слова з «My List» повторимо на наступному уроці.</p>
+        <div class="btns"><a class="btn" href="../../word-bank.html?u=1" style="text-decoration:none">📚 Word Bank: Unit 1</a><a class="btn light" href="../../index.html" style="text-decoration:none">🏰 Home</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="bottom">
+  <button class="btn light" id="back">◀ Back</button>
+  <div class="where" id="where"></div>
+  <button class="btn gold" id="next">Next ▶</button>
+</div>
+
+<div class="panel toc" id="toc"><button class="x" data-close>×</button><h3>📚 Зміст</h3><div id="tocList"></div></div>
+<div class="panel" id="rules"><button class="x" data-close>×</button><h3>📝 Rule Card</h3>
+  <p><b>have got / has got</b><br>I / you / we / they <b>have got</b> · he / she / it <b>has got</b><br><i>Spark has got wings. I've got a bike.</i></p>
+  <p><b>can / can't</b><br>Spark <b>can</b> fly. Leo <b>can't</b> fly. <b>Can</b> you swim? — Yes, I <b>can</b>. / No, I <b>can't</b>.</p>
+  <p><b>Do you…?</b><br><b>Do you</b> play football? — Yes, I <b>do</b>. / No, I <b>don't</b>.<br>I play football. — <b>So do I!</b> / <b>I don't.</b></p>
+  <p><b>Days</b><br><b>on</b> Monday(s) · Days start with a CAPITAL letter.</p>
+</div>
+<div class="panel" id="mylist"><button class="x" data-close>×</button><h3>📒 My List</h3><p class="uk">Слова, які ти додав. Вони також з'являться у Word Bank.</p><ul id="mlUl"></ul></div>
+<div class="panel" id="grammar"><button class="x" data-close>×</button><h3>📘 Граматика для мами · Units 0–1</h3>
+  <p class="uk">Детальна довідка до граматики цього уроку: форми, значення, вимова, типові помилки українських дітей і як пояснити Іллі за хвилину.</p>
+  <div class="gtabs" id="gtabs">
+    <button data-g="hg" class="on">have got / has got</button><button data-g="can">can / can't</button><button data-g="do">Do you…? · So do I</button><button data-g="days">Дні тижня + on</button><button data-g="num">Числа 11–20</button>
+  </div>
+
+  <div class="gsec on" id="g-hg">
+    <h4>1. Форми</h4>
+    <table>
+      <tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>
+      <tr><td>+</td><td>I <b>have got</b> a bike. = I<b>'ve got</b></td><td>Spark <b>has got</b> wings. = He<b>'s got</b></td></tr>
+      <tr><td>−</td><td>I <b>haven't got</b> a cat.</td><td>Leo <b>hasn't got</b> a kite.</td></tr>
+      <tr><td>?</td><td><b>Have</b> you <b>got</b> a ball?</td><td><b>Has</b> Spark <b>got</b> a tail?</td></tr>
+      <tr><td>Коротка відповідь</td><td>Yes, I <b>have</b>. / No, I <b>haven't</b>.</td><td>Yes, he <b>has</b>. / No, he <b>hasn't</b>.</td></tr>
+    </table>
+    <h4>2. Значення</h4>
+    <p>«У мене є / має»: речі (<i>I've got a bike</i>), зовнішність (<i>She's got blue eyes</i>), родина й тварини (<i>I've got a sister</i>). Це британська форма, тому вона в Quick Minds. Американці частіше кажуть <i>I have a bike / Do you have…?</i> — це теж правильно, але на уроках тримаємося have got.</p>
+    <h4>3. Вимова</h4>
+    <p>У мовленні майже завжди скорочено: <b>I've got</b> /aɪv ɡɒt/, <b>he's got</b> /hiːz ɡɒt/. <i>He's got</i> легко сплутати з <i>he is</i> — підказка: якщо далі <b>got</b>, то це <b>has</b>.</p>
+    <h4>4. Типові помилки</h4>
+    <ul>
+      <li><span class="bad">He have got</span> → <span class="good">He has got</span> (найчастіша)</li>
+      <li><span class="bad">Yes, I have got.</span> → <span class="good">Yes, I have.</span> (у короткій відповіді без got)</li>
+      <li><span class="bad">I has got</span> → <span class="good">I have got</span></li>
+      <li><span class="bad">I haven't a cat</span> → <span class="good">I haven't got a cat</span></li>
+      <li><span class="bad">Do you have got…?</span> → <span class="good">Have you got…?</span></li>
+    </ul>
+    <h4>5. Як пояснити Іллі за 1 хвилину</h4>
+    <div class="tip">«Коли говоримо про <b>he, she, it</b> (він, вона, воно) — has. Про всіх інших — have. Як «має» і «мають»: Spark <b>має</b> → has, ми <b>маємо</b> → have». У вправі зі скринями він спершу сам це помічає — правило показуйте тільки після.</div>
+    <h4>6. Перевірка розуміння (питання до Іллі)</h4>
+    <p><i>Spark has got wings.</i> — Чиї крила? (Spark'а) · <i>I've got a bike.</i> — Що означає 've? (have) · Як буде про маму: Mum … got a bike? (has)</p>
+    <h4>7. Ігри на 3–5 хв</h4>
+    <ul><li><b>«Що в рюкзаку?»</b> Кладете в рюкзак 5 речей, Ілля вгадує: <i>Have you got a pen?</i> — <i>Yes, I have. / No, I haven't.</i></li>
+      <li><b>«Монстр»</b> Ілля малює монстра, а ви за його описом: <i>It has got three eyes…</i> Потім порівнюєте малюнки.</li></ul>
+  </div>
+
+  <div class="gsec" id="g-can">
+    <h4>1. Форми</h4>
+    <table>
+      <tr><th>+</th><th>−</th><th>?</th><th>Коротка відповідь</th></tr>
+      <tr><td>I / he / they <b>can</b> swim.</td><td>Leo <b>can't</b> (cannot) fly.</td><td><b>Can</b> you ride a bike?</td><td>Yes, I <b>can</b>. / No, I <b>can't</b>.</td></tr>
+    </table>
+    <p><b>can однакове для всіх осіб</b>, після нього — дієслово без <i>to</i> і без закінчень.</p>
+    <h4>2. Значення</h4>
+    <p>У цьому юніті — <b>уміння</b>: <i>I can swim</i> (я вмію плавати). Пізніше з'явиться ще й дозвіл: <i>Can I go out?</i> (можна мені…?).</p>
+    <h4>3. Вимова — головне!</h4>
+    <p>У стверджувальному реченні <b>can</b> слабке: /kən/ — «кн»: <i>I kən swim</i>. <b>can't</b> завжди чітке й наголошене: /kɑːnt/ (британське «каант»). Тому на слух розрізняємо за довжиною й наголосом, а не за «t» у кінці. У короткій відповіді <i>Yes, I can</i> — сильне /kæn/.</p>
+    <h4>4. Типові помилки</h4>
+    <ul>
+      <li><span class="bad">He cans swim</span> → <span class="good">He can swim</span></li>
+      <li><span class="bad">I can to swim</span> → <span class="good">I can swim</span></li>
+      <li><span class="bad">I can swimming</span> → <span class="good">I can swim</span></li>
+      <li><span class="bad">Do you can…?</span> → <span class="good">Can you…?</span></li>
+      <li><span class="bad">I not can</span> → <span class="good">I can't</span></li>
+    </ul>
+    <h4>5. Як пояснити за 1 хвилину</h4>
+    <div class="tip">«can — чарівне слово: воно ніколи не змінюється й не любить <i>to</i>. Після нього — просто дія: can + swim. Щоб запитати, can стрибає вперед: You can swim → <b>Can you</b> swim?»</div>
+    <h4>6. Ігри</h4>
+    <ul><li><b>«Правда чи вигадка»</b>: 3 речення про себе з can/can't, одне — неправда.</li>
+      <li><b>«Мімо-тест»</b>: ви показуєте дію, Ілля питає <i>Can you…?</i></li>
+      <li><b>Опитування родини</b>: таблиця з іменами (тато, бабуся) і діями; Ілля питає й ставить ✓/✗, потім розповідає: <i>Dad can cook. Granny can't ride a bike.</i></li></ul>
+  </div>
+
+  <div class="gsec" id="g-do">
+    <h4>1. Питання з do (Present Simple)</h4>
+    <table>
+      <tr><th>Питання</th><th>Так</th><th>Ні</th></tr>
+      <tr><td><b>Do you</b> play football on Saturdays?</td><td>Yes, I <b>do</b>.</td><td>No, I <b>don't</b>.</td></tr>
+    </table>
+    <p>Для <b>I / you / we / they</b> — <b>do</b>. Для he/she — <b>does</b> (Does Leo play…?) — в Unit 1 ще не вводимо, щоб не перевантажувати; якщо Ілля запитає — коротко скажіть, що для «він/вона» буде does.</p>
+    <h4>2. So do I / I don't</h4>
+    <p>Реакція на стверджувальне речення: <i>I go swimming on Mondays.</i> — <b>So do I!</b> (і я теж) / <b>I don't.</b> (а я ні).<br>
+    Для заперечних речень є <i>Neither do I</i> (I don't like beans. — Neither do I.) — у цьому юніті його немає; знати вам, Іллі поки не треба.</p>
+    <h4>3. Інтонація</h4>
+    <p>Питання Do you…? — голос <b>угору</b> в кінці ↗. <i>So do I!</i> — наголос на <b>I</b>.</p>
+    <h4>4. Типові помилки</h4>
+    <ul>
+      <li><span class="bad">You play football?</span> → <span class="good">Do you play football?</span> (в українській питання робимо інтонацією — тому do «забувається»)</li>
+      <li><span class="bad">Yes, I play.</span> → <span class="good">Yes, I do.</span></li>
+      <li><span class="bad">Do you can swim?</span> → <span class="good">Can you swim?</span> (з can — без do)</li>
+      <li><span class="bad">So I do.</span> → <span class="good">So do I.</span></li>
+    </ul>
+    <div class="tip">«Щоб запитати англійською, треба поставити наперед помічника <b>Do</b>: Do you…? А відповідаємо коротко тим самим помічником: Yes, I <b>do</b>.»</div>
+    <h4>5. Ігри</h4>
+    <ul><li><b>«Знайди однодумця»</b>: Ілля каже речення про свій тиждень, ви реагуєте So do I / I don't; хто більше разів сказав So do I — у того спільних справ більше.</li>
+      <li><b>«20 питань про тиждень»</b>: ви загадуєте день, Ілля питає <i>Do you go swimming on this day?</i></li></ul>
+  </div>
+
+  <div class="gsec" id="g-days">
+    <h4>1. Прийменник on</h4>
+    <table>
+      <tr><td><b>on</b> Monday</td><td>у (цей) понеділок</td></tr>
+      <tr><td><b>on</b> Mondays</td><td>щопонеділка (регулярно) — так у Quick Minds: <i>I go swimming on Mondays.</i></td></tr>
+      <tr><td><b>at</b> the weekend</td><td>на вихідних (британське; американське — on the weekend)</td></tr>
+    </table>
+    <h4>2. Правопис</h4>
+    <p>Дні тижня — <b>завжди з великої літери</b>: Monday, не monday. Скорочення: Mon, Tue, Wed, Thu, Fri, Sat, Sun.</p>
+    <h4>3. Вимова</h4>
+    <p><b>Wednesday</b> /ˈwenzdeɪ/ — «Венздей», перша d не читається. <b>Tuesday</b> /ˈtjuːzdeɪ/. <b>Thursday</b> /ˈθɜːzdeɪ/ — звук θ (язик між зубами), не «с» і не «ф».</p>
+    <h4>4. Типові помилки</h4>
+    <ul>
+      <li><span class="bad">in Monday</span> → <span class="good">on Monday</span></li>
+      <li><span class="bad">monday</span> → <span class="good">Monday</span></li>
+      <li><span class="bad">in the weekend</span> → <span class="good">at the weekend</span></li>
+    </ul>
+    <div class="tip">Підказка-рима: «<b>on</b> — на днях тижня: on Monday, on Friday». Велику літеру пояснюємо так: «Дні тижня в англійській — як імена, тому з великої».</div>
+    <h4>5. Ігри</h4>
+    <ul><li><b>«Що далі?»</b>: ви — день, Ілля — наступний; потім попередній.</li>
+      <li><b>Мій розклад</b>: Ілля заповнює тиждень своїми справами (айкідо, школа) і розповідає: <i>On Wednesdays I do aikido.</i></li></ul>
+  </div>
+
+  <div class="gsec" id="g-num">
+    <h4>1. Особливі числа</h4>
+    <p><b>eleven</b> (11) і <b>twelve</b> (12) — окремі слова, їх треба просто запам'ятати. Далі — основа + <b>-teen</b>, але з «підступами»:</p>
+    <table>
+      <tr><th>Число</th><th>Правильно</th><th>Не так</th></tr>
+      <tr><td>13</td><td class="good">thirteen</td><td class="bad">threeteen</td></tr>
+      <tr><td>15</td><td class="good">fifteen</td><td class="bad">fiveteen</td></tr>
+      <tr><td>18</td><td class="good">eighteen (одне t)</td><td class="bad">eightteen</td></tr>
+      <tr><td>20</td><td class="good">twenty</td><td class="bad">twoty</td></tr>
+    </table>
+    <h4>2. Наголос — найважливіше</h4>
+    <p>У числах на -teen наголос на <b>кінці</b>: thir<b>TEEN</b> (13), fif<b>TEEN</b> (15). У десятках — на <b>початку</b>: <b>THIR</b>ty (30), <b>FIF</b>ty (50). Саме за наголосом на слух розрізняють 13 і 30.</p>
+    <div class="tip">«-teen — як «тін»: довгий і наголошений. -ty — короткий і тихий». Плескайте в долоні на наголошений склад.</div>
+    <h4>3. Ігри</h4>
+    <ul><li><b>«Злови маму»</b>: ви показуєте число й іноді називаєте його неправильно — Ілля каже <i>No! It's fifteen!</i></li>
+      <li><b>Бінго 11–20</b> на папері або <b>«Fizz»</b>: рахуєте по черзі від 11 до 20, замість кожного парного — «Fizz!».</li></ul>
+  </div>
+</div>
+
+<div class="panel" id="teacher"><button class="x" data-close>×</button><h3>🍎 Для мами</h3><div id="tNotes"></div>
+  <hr><p style="font-size:.85rem;color:var(--muted)">Фото: поклади в <code>img/words/</code> (назва = слово через дефіс: <code>ride-a-bike.jpg</code>) і картинку до історії в <code>img/story/leo-spark-week.jpg</code>. Безкоштовні фото: Unsplash, Pexels, Pixabay (перевір ліцензію; без фото впізнаваних дітей і відомих людей). Вимова — голосом браузера; найкраще звучить у Chrome або Edge.</p>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('leo-spark:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('leo-spark:'+k,JSON.stringify(v))}catch(e){}}};
+function say(t,rate){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate||.85;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const photo=(w,cls='')=>`<div class="ph ${cls}"><img src="../../img/words/${slug(w)}.jpg" alt="" onerror="this.remove()"><span>📷 ${w}</span></div>`;
+const sayBtn=t=>`<button class="say" onclick="event.stopPropagation();say(${JSON.stringify(t).replace(/"/g,'&quot;')})">🔊</button>`;
+const $=s=>document.querySelector(s);
+
+const SPARK=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M30 70 Q10 60 14 40 Q28 52 38 56 Z" fill="#ffb347" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/><path d="M90 70 Q110 60 106 40 Q92 52 82 56 Z" fill="#ffb347" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/><path d="M84 92 Q104 100 108 84" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/><path d="M104 80 l8 2 l-5 6 z" fill="#ff6b6b" stroke="#2b2d42" stroke-width="2.5"/><ellipse cx="60" cy="80" rx="28" ry="26" fill="#5ec26a" stroke="#2b2d42" stroke-width="3"/><ellipse cx="60" cy="86" rx="16" ry="15" fill="#c9f0b8"/><circle cx="60" cy="46" r="26" fill="#5ec26a" stroke="#2b2d42" stroke-width="3"/><path d="M44 24 l-4 -12 l12 8 z M76 24 l4 -12 l-12 8 z" fill="#ffd23f" stroke="#2b2d42" stroke-width="2.5"/><path d="M54 22 l6 -9 l6 9 z" fill="#ff6b6b" stroke="#2b2d42" stroke-width="2.5"/><circle cx="50" cy="44" r="7" fill="#fff" stroke="#2b2d42" stroke-width="2"/><circle cx="70" cy="44" r="7" fill="#fff" stroke="#2b2d42" stroke-width="2"/><circle cx="51.5" cy="45" r="3.5" fill="#2b2d42"/><circle cx="71.5" cy="45" r="3.5" fill="#2b2d42"/><path d="M50 58 Q60 66 70 58" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/><path d="M44 104 l-4 8 h12 z M76 104 l4 8 h-12 z" fill="#5ec26a" stroke="#2b2d42" stroke-width="2.5"/></svg>`;
+$('#sparkMini').innerHTML=SPARK; $('#sparkBig').innerHTML=SPARK;
+$('#sparkBig').onclick=()=>say("Hi! I'm Spark. I can fly, but I can't swim!");
+
+/* ---------- keys (coins) ---------- */
+let keys=0; const earned=new Set();
+function key(id,n=1){ if(earned.has(id)) return; earned.add(id); keys+=n; $('#keys').textContent=keys; }
+
+/* ---------- pages & navigation ---------- */
+const pages=[...document.querySelectorAll('.page')]; let cur=0; const seen=new Set([0]);
+const NOTES=[
+ `<b>2–3 хв.</b> Прочитайте «Today I can…» разом. Нехай Ілля натисне на Spark — він привітається. Fun fact: спитайте <i>How many rooms has your home got?</i> — модель відповіді: <i>My home has got three rooms.</i>`,
+ `<b>5 хв. Picture reveal.</b> Слова Units 0–1. Ви натискаєте «Open a brick», Ілля називає слово. Бали 5→1. Якщо фото ще немає, видно назву — тоді грайте «Покажи жестом»: ви показуєте дію, Ілля називає. <br>Варіант без екрана: «Що зникло?» — 6 карток на столі, одну ховаєте.`,
+ `<b>7 хв. Перевірка читання (для лінії phonics).</b> Не підказуйте і не виправляйте одразу. ✓ — прочитав сам (можна по звуках, потім злитно). ✗ — вгадав за картинкою, переплутав звук або не зміг. Натисніть «Result for Mum»: там видно, з якого етапу phonics починати. Інопланетні слова (zat, shib…) показують, чи читає він за правилами, чи вгадує знайомі слова.`,
+ `<b>4 хв.</b> Числа 11–20. Звертайте увагу на наголос: thir<b>teen</b> (13) — <b>thir</b>ty (30). Гра «Злови маму»: ви іноді називаєте неправильне число, Ілля каже <i>No! It's…</i>`,
+ `<b>4 хв. Guided discovery.</b> Не пояснюйте правило заздалегідь — нехай Ілля сам розкладе речення по скринях, а потім вгадає, коли has. Правило з'являється після правильного розкладу. Підказка: «Хто «він/вона/воно»? Туди — has».`,
+ `<b>4 хв.</b> can / can't. Після вправи — особисті речення. Гра «Правда чи вигадка»: Ілля каже 3 речення з can, одне з них неправда; ви вгадуєте. Модель: <i>I can do aikido. I can fly. I can ride a bike.</i>`,
+ `<b>3 хв.</b> Дні тижня. Можна проспівати будь-яку пісеньку «Days of the week». Акцент на великій літері. Гра: ви називаєте день, Ілля — наступний (Monday → Tuesday). Ускладнення: попередній день.`,
+ `<b>5 хв.</b> Картки: спершу Ілля дивиться на фото й каже фразу, потім перевертає. Складні — у My List. Гра без екрана «Шарада»: показуєте дію (fly a kite), він називає, потім навпаки. Важливі пари: <i>play</i> football / <i>go</i> swimming / <i>ride</i> a bike.`,
+ `<b>7 хв. Читання.</b> Спершу Before you read (слухаємо й повторюємо). Потім речення за реченням: 🔊 → Ілля читає сам уголос. Не перекладайте весь текст — питайте: <i>What can Spark do? What day is football?</i> Think, feel, grow: розмова українською 1–2 хв.`,
+ `<b>4 хв.</b> True/False — спершу усно, потім натискає. Пошук днів: 5 днів у тексті (Monday, Tuesday, Wednesday, Saturday, Sunday).`,
+ `<b>5 хв.</b> Склади запитання → постав його мамі → мама відповідає → Ілля реагує <i>So do I! / I don't.</i> Модель: <i>I play computer games at the weekend. — So do I!</i>`,
+ `<b>5 хв. Письмо.</b> Фокус — велика літера на початку речення й у днях тижня + крапка. Спершу Ілля обирає слова з панелі (вони вставляються), потім друкує сам. Якщо важко — нехай перепише одне речення в зошит від руки.`,
+ `<b>7–8 хв. Детектив.</b> Спершу Before you read. Підказки відкривайте по одній; Ілля читає вголос, ви питаєте: <i>Who has got a hat? Can a rabbit fly?</i> — і він викреслює. Не поспішайте з «I know!» — нехай доведе до одного звіра. Після розгадки — пояснення з <i>because</i>: <i>It's the owl because it has got glasses and a book, and it can fly.</i> <br>Картинку генеруєте ви (ChatGPT / Gemini) за промптом нижче й кладете в <code>img/scenes/castle-detective.jpg</code>. Поки її немає, грається за кольоровою схемою з назвами. Якщо звірі на картинці стоять не там — надішліть її мені, я підлаштую зони. <details style="margin-top:6px"><summary><b>Промпт для картинки</b></summary><pre style="white-space:pre-wrap;font-size:.8rem;background:#f6f7fb;padding:8px;border-radius:8px">%%PROMPT%%</pre></details>`,
+ `<b>5 хв. Case notes.</b> Письмо по картинці: Ілля дописує слова, ви перевіряєте разом. Потім 2 власні речення про Spark. «Guess who» — усно: Ілля описує звіра двома реченнями (has got + can), ви вгадуєте; потім навпаки. Натисніть «Answer ▸», щоб побачити зразок.`,
+ `<b>5–7 хв. Гра.</b> Клітинка з картинкою: назвати слово → «Question ▸» → відповісти повним реченням → поставити те саме питання мамі. ⭐ — Ілля ставить мамі будь-яке запитання. Хто першим дійде до 24 — переміг.`,
+ `<b>2 хв.</b> Самооцінка. Те, що з 🤔, — у фокус наступного уроку. Похваліть за конкретне: «Ти сам прочитав…».`
+];
+function dots(){ $('#dots').innerHTML=pages.map((p,i)=>`<button class="dot ${i===cur?'cur':seen.has(i)?'done':''}" data-i="${i}" title="${p.dataset.title}">${i+1}</button>`).join('');
+  document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>go(+d.dataset.i)); }
+function go(i){ if(i<0||i>=pages.length) return; pages[cur].classList.remove('show'); cur=i; seen.add(i); pages[cur].classList.add('show');
+  $('#where').textContent=`${cur+1} / ${pages.length} · ${pages[cur].dataset.title}`; $('#tNotes').innerHTML=`<p><b>Сторінка ${cur+1}:</b> ${pages[cur].dataset.title}</p><p>${NOTES[cur].replace('%%PROMPT%%',PROMPT)}</p>`;
+  $('#back').style.visibility=cur?'visible':'hidden'; $('#next').textContent=cur===pages.length-1?'🏰 Home':'Next ▶';
+  dots(); window.scrollTo(0,0); if(cur===pages.length-1){ $('#keysEnd').textContent=keys; $('#endMsg').textContent= keys>=10?'Super explorer! 🏆':'Great job! Next time — more keys!'; } }
+$('#back').onclick=()=>go(cur-1);
+$('#next').onclick=()=>{ if(cur===pages.length-1) location.href='../../index.html'; else { key('p'+cur); go(cur+1);} };
+$('#tocList').innerHTML=pages.map((p,i)=>`<a href="#" data-i="${i}">${i+1}. ${p.dataset.title}</a>`).join('');
+document.querySelectorAll('#tocList a').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.i);hide();});
+function hide(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'))}
+document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{const p=$('#'+b.dataset.panel);const was=p.classList.contains('show');hide();if(!was)p.classList.add('show');if(b.dataset.panel==='mylist')drawML();});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=hide);
+$('#keysBtn').onclick=()=>say(`You have got ${keys} keys!`);
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT')return; if(e.key==='ArrowRight')$('#next').click(); if(e.key==='ArrowLeft')go(cur-1); });
+
+/* ---------- My List (shared with Word Bank: key "unit|word") ---------- */
+const hard=store.get('hard',{});
+function inML(unit,w){return !!hard[unit+'|'+w]}
+function toggleML(unit,w){const k=unit+'|'+w; if(hard[k]) delete hard[k]; else hard[k]=true; store.set('hard',hard); countML();}
+function countML(){ $('#mlc').textContent=Object.keys(hard).length; }
+function drawML(){ const ks=Object.keys(hard); $('#mlUl').innerHTML=ks.length?ks.map(k=>`<li>${sayBtn(k.split('|')[1])} ${k.split('|')[1]}</li>`).join(''):'<li>Поки порожньо.</li>'; }
+countML();
+
+/* ---------- 2. Picture reveal ---------- */
+(function(){
+  const W=shuffle(['castle','ride a bike','fly a kite','play football','take photos','listen to music']);
+  let i=0,open=0,total=0;
+  function load(){ open=0; $('#rvPh').outerHTML=`<div class="ph" id="rvPh"><img src="../../img/words/${slug(W[i])}.jpg" alt="" onerror="this.remove()"><span style="font-size:1.6rem">${W[i]}</span></div>`;
+    const cols=['#e85d75','#21b6a8','#f4b400','#6c7be0','#ff9f43','#4caf50'];
+    $('#rvTiles').innerHTML=Array.from({length:12},(_,k)=>`<div style="background:${cols[k%6]};border:2px solid #1f2a5c"></div>`).join('');
+    $('#rvPts').textContent=5; $('#rvN').textContent=i+1; $('#rvT').textContent=W.length; $('#rvFb').textContent=''; }
+  $('#rvOpen').onclick=()=>{ const left=[...document.querySelectorAll('#rvTiles div:not(.gone)')]; if(!left.length) return; shuffle(left)[0].classList.add('gone'); open++; $('#rvPts').textContent=Math.max(1,5-Math.floor(open/2)); };
+  $('#rvSaid').onclick=()=>{ const p=Math.max(1,5-Math.floor(open/2)); total+=p; $('#rvTotal').textContent=total; document.querySelectorAll('#rvTiles div').forEach(d=>d.classList.add('gone')); $('#rvFb').innerHTML=`<span class="ok">Yes! +${p} ⭐ — ${W[i]}</span>`; say(W[i]); key('rv'+i); };
+  $('#rvShow').onclick=()=>{ document.querySelectorAll('#rvTiles div').forEach(d=>d.classList.add('gone')); say(W[i]); $('#rvFb').textContent=W[i]; };
+  $('#rvNext').onclick=()=>{ i=(i+1)%W.length; load(); };
+  load();
+})();
+
+/* ---------- 3. Reading check ---------- */
+const RC=[
+ {s:'A · Short vowels',st:'Етап 0 — короткі голосні (OPW 2)',w:['cat','bed','pig','fox','sun']},
+ {s:'B · sh, ch, th, ck',st:'Етап 2 — sh, ch, th, ck (OPW 4)',w:['ship','chick','three','duck']},
+ {s:'C · Blends',st:'Етап 3 — сполучення приголосних (OPW 4)',w:['frog','stop','swim','black']},
+ {s:'D · Magic e',st:'Етап 5 — magic e (OPW 3)',w:['cake','bike','home']},
+ {s:'E · Vowel teams',st:'Етап 6 — ee, ai, oa, igh (OPW 3)',w:['tree','rain','boat','night']}
+];
+const rcMark={};
+$('#rc').innerHTML=RC.map((g,gi)=>`<div class="stage-t">${g.s}</div><div class="wordgrid">${g.w.map(w=>`<div class="rw" id="rw-${w}">${w}<div class="mk"><button data-w="${w}" data-v="1">✓</button><button data-w="${w}" data-v="0">✗</button><button data-w="${w}" data-v="s" title="listen">🔊</button></div></div>`).join('')}</div>`).join('');
+document.querySelectorAll('#rc .mk button').forEach(b=>b.onclick=()=>{ const w=b.dataset.w; if(b.dataset.v==='s'){say(w);return;} rcMark[w]=b.dataset.v==='1'; const el=$('#rw-'+w); el.classList.toggle('yes',rcMark[w]); el.classList.toggle('nope',!rcMark[w]); });
+$('#rcRes').onclick=()=>{
+  let out=[],start=null; let unmarked=0; RC.forEach(g=>{ const ok=g.w.filter(w=>rcMark[w]).length; unmarked+=g.w.filter(w=>!(w in rcMark)).length; out.push(`${g.s}: ${ok}/${g.w.length}`); if(start===null && ok < g.w.length-1) start=g; });
+  store.set('readingCheck',{date:new Date().toISOString().slice(0,10),marks:rcMark});
+  $('#rcOut').innerHTML=out.join(' · ')+'<br>'+(unmarked?`<br><span class="no">Ще не оцінено слів: ${unmarked} — вони рахуються як ✗.</span><br>`:'')+(start?`➡ Почати phonics з: <b>${start.st}</b>`:'➡ Усі етапи прочитано майже без помилок — можна йти за планом, phonics як повторення.');
+  key('rc',2);
+};
+(function(){
+  const A=shuffle([['zat',0],['shib',0],['keam',0],['plok',0],['ship',1],['frog',1],['cake',1],['rain',1]]);
+  $('#alien').innerHTML=A.map(([w,r])=>`<div class="rw" style="font-size:1.3rem;min-width:110px">${w}<div class="mk"><button data-r="${r}" data-a="1">Real</button><button data-r="${r}" data-a="0">👽</button></div></div>`).join('');
+  $('#alien').querySelectorAll('button').forEach(b=>{ b.style.width='auto'; b.style.padding='0 8px'; b.onclick=()=>{ const ok=b.dataset.r===b.dataset.a; const box=b.closest('.rw'); box.classList.toggle('yes',ok); box.classList.toggle('nope',!ok); $('#alFb').innerHTML= ok?'<span class="ok">Right!</span>':'<span class="no">Hmm, read it again!</span>'; }; });
+})();
+
+/* ---------- 4. Numbers ---------- */
+(function(){
+  const N=['eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+  let order=[],k=0,score=0,target=null,tried=false;
+  function start(){ order=shuffle([...Array(10).keys()]); k=0; score=0; $('#numScore').textContent=0; $('#numFb').textContent='Press Listen!';
+    $('#nums').innerHTML=N.map((w,i)=>`<button class="n" data-i="${i}">${i+11}</button>`).join('');
+    document.querySelectorAll('.n').forEach(b=>b.onclick=()=>{ if(target===null) return; const i=+b.dataset.i;
+      if(i===target){ b.classList.add('ok'); if(!tried){score++;$('#numScore').textContent=score;} $('#numFb').innerHTML=`<span class="ok">Yes! ${N[i]}</span>`; target=null; k++; if(k===10){$('#numFb').innerHTML+=` · Score ${score}/10 🏆`; key('nums',2);} setTimeout(()=>document.querySelectorAll('.n').forEach(x=>x.classList.remove('ok','no')),700); }
+      else { b.classList.add('no'); tried=true; say(N[target]); } }); }
+  $('#numPlay').onclick=()=>{ if(target===null){ if(k>=10) return; target=order[k]; tried=false; } say(N[target]); };
+  $('#numAgain').onclick=start; start();
+})();
+
+/* ---------- 5. have / has got sorting ---------- */
+(function(){
+  const S=shuffle([['Spark ___ green wings.','has'],['I ___ a bike.','have'],['Leo ___ a kite.','has'],['We ___ a castle.','have'],['She ___ a dog.','has'],['They ___ books.','have'],['It ___ a red tail.','has'],['You ___ a ball.','have']]);
+  let sel=null,done=0;
+  $('#hgChips').innerHTML=S.map(([t,c],i)=>`<span class="chip" data-i="${i}" data-c="${c}">${t}</span>`).join('');
+  document.querySelectorAll('#hgChips .chip').forEach(ch=>ch.onclick=()=>{ document.querySelectorAll('#hgChips .chip').forEach(x=>x.classList.remove('sel')); sel=ch; ch.classList.add('sel'); });
+  document.querySelectorAll('.col').forEach(col=>col.onclick=()=>{ if(!sel) return;
+    if(sel.dataset.c===col.dataset.c){ const c=sel; c.classList.remove('sel'); c.classList.add('ok'); c.textContent=c.textContent.replace('___',col.dataset.c+' got'); col.querySelector('.chips').appendChild(c); c.onclick=null; say(c.textContent); done++; sel=null;
+      if(done===S.length){ $('#hgFb').innerHTML='<span class="ok">Great! Now look at the rule 👇</span>'; $('#hgRule').classList.remove('hidden'); key('hg',2);} }
+    else { sel.classList.add('bad'); const s=sel; setTimeout(()=>s.classList.remove('bad'),400); $('#hgFb').innerHTML='<span class="no">Think: he / she / it?</span>'; } });
+})();
+
+/* ---------- 6. can / can't gaps ---------- */
+const GAPS=[['Spark','fly','can','fly'],['Spark','swim','can\'t','swim'],['Leo','ride a bike','can','ride a bike'],['Leo','fly','can\'t','fly'],['Spark','play football','can','play football']];
+$('#gaps').innerHTML=GAPS.map(([who,verb,ans,img],i)=>`<div class="gapline gap">${photo(img)}<span>${who} <select data-a="${ans}"><option value="">…</option><option>can</option><option>can't</option></select> ${verb}.</span> ${sayBtn(`${who} ${ans} ${verb}.`)}</div>`).join('');
+$('#gapChk').onclick=()=>{ let ok=0; document.querySelectorAll('#gaps select').forEach(s=>{ const good=s.value===s.dataset.a; s.style.borderColor=good?'#4caf50':'#e85d75'; if(good) ok++; }); $('#gapFb').innerHTML=`${ok} / ${GAPS.length}` + (ok===GAPS.length?' <span class="ok">Super! 🔑</span>':''); if(ok===GAPS.length) key('gaps',2); };
+$('#gapShow').onclick=()=>document.querySelectorAll('#gaps select').forEach(s=>s.value=s.dataset.a);
+
+/* ---------- 7. Days ---------- */
+(function(){
+  const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  function start(){ let n=0; $('#daySlots').innerHTML=''; $('#dayFb').textContent='';
+    $('#dayPool').innerHTML=shuffle(D).map(d=>`<span class="chip">${d}</span>`).join('');
+    document.querySelectorAll('#dayPool .chip').forEach(c=>c.onclick=()=>{ if(c.textContent===D[n]){ say(c.textContent); c.classList.add('ok'); c.onclick=null; $('#daySlots').appendChild(c); n++; if(n===7){ $('#dayFb').innerHTML='<span class="ok">Perfect week! 🔑</span>'; key('days',2);} } else { c.classList.add('bad'); setTimeout(()=>c.classList.remove('bad'),400); $('#dayFb').innerHTML=`<span class="no">What comes after ${n?D[n-1]:'… start with Monday'}?</span>`; } }); }
+  $('#dayReset').onclick=start; $('#daySay').onclick=()=>say(D.join(', ')); start();
+  let miss;
+  function newMiss(){ miss=Math.floor(Math.random()*7); $('#missLine').textContent=D.map((d,i)=>i===miss?'_____':d).join(' · '); $('#missIn').value=''; $('#missFb').textContent=''; }
+  $('#missChk').onclick=()=>{ const v=$('#missIn').value.trim(); if(v===D[miss]){ $('#missFb').innerHTML='<span class="ok">Yes! '+v+' 🔑</span>'; say(v); key('miss'+miss);} else if(v.toLowerCase()===D[miss].toLowerCase()){ $('#missFb').innerHTML='<span class="no">Almost! Big letter at the start! / Велика літера!</span>'; } else $('#missFb').innerHTML='<span class="no">Try again 🙂</span>'; };
+  $('#missIn').onkeydown=e=>{if(e.key==='Enter')$('#missChk').click()};
+  $('#missNew').onclick=newMiss; newMiss();
+})();
+
+/* ---------- 8. Flip cards ---------- */
+const FT=[['go swimming','плавати'],['play football','грати у футбол'],['ride a bike','кататися на велосипеді'],['fly a kite','запускати повітряного змія'],['take photos','фотографувати'],['listen to music','слухати музику'],['play computer games','грати в комп\'ютерні ігри'],['play hide-and-seek','гратися в хованки']];
+$('#flips').innerHTML=FT.map(([e,u])=>`<div class="fc" data-w="${e}"><div class="fci"><div class="fs">${photo(e)}<span class="uk">Say it! Tap to flip</span></div><div class="fs b"><b>${e}</b><span>${u}</span><div style="display:flex;gap:6px">${sayBtn(e)}<button class="addl" data-w="${e}">${inML('1',e)?'★ In My List':'☆ Add to My List'}</button></div></div></div></div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>{ c.classList.toggle('on'); if(c.classList.contains('on')){ say(c.dataset.w); key('fc'+c.dataset.w);} });
+document.querySelectorAll('.addl').forEach(b=>b.onclick=e=>{ e.stopPropagation(); toggleML('1',b.dataset.w); b.textContent=inML('1',b.dataset.w)?'★ In My List':'☆ Add to My List'; });
+
+/* ---------- 9–10. Story ---------- */
+const STORY=[
+ "Hi! I'm Leo. This is Spark, my little dragon.",
+ "Spark has got green wings and a red tail.",
+ "On Mondays I go swimming. Spark can't swim, so he sits and watches.",
+ "On Tuesdays we play football in the garden. Spark can kick the ball!",
+ "On Wednesdays I go to aikido. Spark can't do aikido, but he can fly!",
+ "On Saturdays we fly a kite. Spark flies with the kite!",
+ "On Sundays we take photos and listen to music.",
+ "\"Do you like our week?\" asks Spark. \"Yes, I do!\" says Leo."
+];
+const BEFORE=[['dragon','дракон'],['wings','крила'],['tail','хвіст'],['garden','сад'],['kick','бити ногою'],['watch','дивитися']];
+$('#before').innerHTML=BEFORE.map(([e,u])=>`<span class="bw" onclick="say('${e}')"><b>${e}</b> 🔊<small>${u}</small></span>`).join('');
+$('#story').innerHTML=STORY.map(s=>`<p>${sayBtn(s)}<span>${s}</span></p>`).join('');
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']; let found=0;
+$('#story2').innerHTML=STORY.map(s=>`<p>${s.split(/(\s+)/).map(t=>/\S/.test(t)?`<span class="w" data-w="${t.replace(/[^A-Za-z]/g,'').replace(/s$/,'')}">${t}</span>`:t).join('')}</p>`).join('');
+document.querySelectorAll('#story2 .w').forEach(w=>w.onclick=()=>{ if(w.classList.contains('hit')) return; if(DAYS.includes(w.dataset.w)){ w.classList.add('hit'); found++; say(w.dataset.w); $('#findFb').innerHTML=`<span class="ok">${found} / 5</span>`; if(found===5){ $('#findFb').innerHTML+=' — all days found! 🔑'; key('find',2);} } else { w.classList.add('miss'); setTimeout(()=>w.classList.remove('miss'),400); } });
+const TF=[['Spark can swim.',false],['Leo plays football on Tuesdays.',true],['Spark has got blue wings.',false],['On Saturdays they fly a kite.',true],['On Sundays they play computer games.',false]];
+$('#tfs').innerHTML=TF.map(([s,v],i)=>`<div class="tf">${sayBtn(s)}<span style="flex:1;min-width:220px">${i+1}. ${s}</span><button data-i="${i}" data-v="1">True</button><button data-i="${i}" data-v="0">False</button></div>`).join('');
+document.querySelectorAll('#tfs button[data-v]').forEach(b=>b.onclick=()=>{ const good=(b.dataset.v==='1')===TF[b.dataset.i][1]; b.classList.add(good?'ok':'no'); if(good) key('tf'+b.dataset.i); });
+
+/* ---------- 11. Unscramble ---------- */
+const UN=[['Do','you','play','football','on Saturdays','?'],['Do','you','go swimming','on Mondays','?'],['Can','you','fly','a kite','?'],['Have','you','got','a bike','?']];
+$('#uns').innerHTML=UN.map((q,i)=>`<div class="uns card" data-i="${i}"><div class="chips pool">${shuffle(q.map((w,k)=>`<span class="chip" data-k="${k}">${w}</span>`)).join('')}</div><div class="slots ans"></div><div class="btns"><button class="btn light rst">↻</button>${sayBtn(q.join(' ').replace(' ?','?'))}</div><div class="fb"></div></div>`).join('');
+document.querySelectorAll('.uns').forEach(box=>{ const q=UN[box.dataset.i]; let n=0;
+  const bind=()=>box.querySelectorAll('.pool .chip').forEach(c=>c.onclick=()=>{ if(+c.dataset.k===n){ c.classList.add('ok'); c.onclick=null; box.querySelector('.ans').appendChild(c); n++; if(n===q.length){ box.querySelector('.fb').innerHTML='<span class="ok">Now ask Mum! 🗣</span>'; say(q.join(' ').replace(' ?','?')); key('un'+box.dataset.i);} } else { c.classList.add('bad'); setTimeout(()=>c.classList.remove('bad'),400);} });
+  bind(); box.querySelector('.rst').onclick=()=>{ n=0; const pool=box.querySelector('.pool'); [...box.querySelectorAll('.ans .chip')].forEach(c=>{c.classList.remove('ok');pool.appendChild(c)}); box.querySelector('.fb').textContent=''; bind(); }; });
+
+/* ---------- 12. Writing ---------- */
+const WW=['On','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays','Sundays','I','go swimming','play football','ride a bike','fly a kite','play computer games','listen to music','do aikido','.'];
+$('#wWords').innerHTML=WW.map(w=>`<span class="chip">${w}</span>`).join('');
+$('#wLines').innerHTML=[1,2,3].map(i=>`<div class="write"><b>${i}.</b><input data-i="${i}" placeholder="On … I … ." autocomplete="off" spellcheck="false"></div>`).join('');
+let lastIn=null; document.querySelectorAll('#wLines input').forEach(inp=>inp.onfocus=()=>lastIn=inp);
+document.querySelectorAll('#wWords .chip').forEach(c=>c.onclick=()=>{ const inp=lastIn||$('#wLines input'); inp.value=(inp.value+(c.textContent==='.'?'':' ')+c.textContent).trim(); inp.focus(); });
+$('#wChk').onclick=()=>{ const msgs=[]; let good=0;
+  document.querySelectorAll('#wLines input').forEach(inp=>{ const v=inp.value.trim(); if(!v) return; const p=[];
+    if(!/^[A-Z]/.test(v)) p.push('велика літера на початку');
+    if(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/.test(v)) p.push('день тижня з великої');
+    if(!/\.$/.test(v)) p.push('крапка в кінці');
+    if(!/\bI\b/.test(v)) p.push('хто? — I');
+    inp.style.borderColor=p.length?'#e85d75':'#4caf50'; if(!p.length) good++; msgs.push(`${inp.dataset.i}: ${p.length?'перевір — '+p.join(', '):'✓'}`); });
+  $('#wFb').innerHTML=msgs.join('<br>')||'Write your sentences first!'; if(good>=3){ $('#wFb').innerHTML+='<br><span class="ok">Excellent writing! 🔑🔑</span>'; key('write',2);} };
+
+/* ---------- 13–14. Detective ---------- */
+const PROMPT=`Hand-drawn comic-book illustration for a children's English lesson, warm cheerful colours, landscape format 3:2. A sunny castle courtyard seen from slightly above, with a big castle gate at the top left, a stone wall at the top centre, a tower door at the top right, a stone fountain at the bottom left, a wooden bench at the bottom centre and a small football goal at the bottom right.
+In the exact centre: an open wooden treasure chest, empty, with a small sign on it that reads "GOLDEN KEY".
+Six original cartoon animals (not from any existing cartoon or film), clearly separated, each in its own area, all clearly visible:
+1) Top left, by the castle gate: a red fox riding a bicycle. The fox wears a red scarf. No hat, no glasses, no bag, no book.
+2) Top centre, standing on the castle wall: a white rabbit flying a kite. The rabbit wears round glasses. No hat, no bag, no book.
+3) Top right, next to the tower door: a brown bear taking photos with a camera. The bear wears a blue hat. No glasses, no bag.
+4) Bottom left, sitting by the fountain: a grey cat listening to music with big headphones. The cat wears a red scarf. No hat, no glasses, no bag, no book.
+5) Bottom centre, sitting on the wooden bench: a brown owl reading a book. The owl wears round glasses. Next to the owl there is a small open bag with a golden key peeking out of it (a small detail to find).
+6) Bottom right, near the football goal: a monkey playing football. The monkey wears a blue hat and a backpack. No glasses.
+No people, no speech bubbles, no captions, no other text or letters anywhere except the sign on the chest.`;
+/* зони у відсотках від картинки: x, y, w, h — підлаштуємо під готову картинку */
+const SUSPECTS=[
+ {id:'fox',   name:'the fox',    x:9, y:17,w:18,h:36, items:'bike · red scarf'},
+ {id:'rabbit',name:'the rabbit', x:37,y:4, w:11,h:21, items:'kite · glasses'},
+ {id:'bear',  name:'the bear',   x:69,y:13,w:14,h:33, items:'camera · blue hat'},
+ {id:'cat',   name:'the cat',    x:13,y:60,w:16,h:32, items:'headphones · red scarf'},
+ {id:'owl',   name:'the owl',    x:39,y:61,w:26,h:28, items:'book · glasses · bag'},
+ {id:'monkey',name:'the monkey', x:68,y:62,w:17,h:28, items:'football · blue hat · backpack'}];
+const EVIDENCE={x:63,y:90};
+const THIEF='owl';
+const CLUES=[
+ ["The thief hasn't got a bike.","У злодія немає велосипеда."],
+ ["The thief hasn't got a hat.","У злодія немає капелюха."],
+ ["The thief has got glasses.","У злодія є окуляри."],
+ ["The thief can fly!","Злодій уміє літати!"]];
+const DBEF=[['thief','злодій'],['took','взяв'],['golden key','золотий ключ'],['treasure chest','скриня зі скарбами'],['clue','підказка'],['glasses','окуляри'],['bag','сумка']];
+$('#detBefore').innerHTML=DBEF.map(([e,u])=>`<span class="bw" onclick="say('${e}')"><b>${e}</b> 🔊<small>${u}</small></span>`).join('');
+function buildScene(sc, interactive){
+  sc.insertAdjacentHTML('beforeend', SUSPECTS.map(s=>`<div class="zone" data-id="${s.id}" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%"><span class="zl">${s.name.replace('the ','')}<br><small>${s.items}</small></span></div>`).join('') + `<div class="zone" style="left:39%;top:33%;width:18%;height:27%;pointer-events:none"><span class="zl">📦 chest</span></div>`);
+  if(!interactive) return;
+  sc.querySelectorAll('.zone[data-id]').forEach(z=>z.onclick=()=>{ if(detDone) return;
+    if(pick){ pick=false; if(z.dataset.id===THIEF){ win(z); } else { $('#detFb').innerHTML='<span class="no">Not this one! Read the clues again. / Перечитай підказки.</span>'; } return; }
+    z.classList.toggle('x'); say(SUSPECTS.find(s=>s.id===z.dataset.id).name); }); }
+let clueN=0, pick=false, detDone=false;
+const sc=$('#scene'), img=$('#sceneImg');
+img.onerror=()=>{ sc.classList.add('noimg'); img.remove(); sc.insertAdjacentHTML('afterbegin','<div class="fallback"></div>'); };
+buildScene(sc,true);
+buildScene($('#scene2'),false);
+$('#nextClue').onclick=()=>{ if(clueN>=CLUES.length){ $('#detFb').textContent='No more clues! Who is it? Press «I know!»'; return; }
+  const [en,uk]=CLUES[clueN]; clueN++;
+  $('#clues').insertAdjacentHTML('beforeend',`<div class="clue"><button class="n">${clueN}</button>${sayBtn(en)}<span>${en}<small class="hidden">${uk}</small></span></div>`);
+  const last=$('#clues').lastElementChild; last.querySelector('.n').onclick=()=>last.querySelector('small').classList.toggle('hidden');
+  say(en); $('#detFb').innerHTML='<span class="uk">Натисни на номер підказки — побачиш переклад.</span>'; };
+$('#iKnow').onclick=()=>{ if(detDone) return; pick=true; $('#detFb').innerHTML='<b>Tap the thief on the picture!</b> / Натисни на злодія!'; };
+function win(z){ detDone=true; z.classList.add('win'); say("It's the owl! The golden key is in the owl's bag!"); $('#detFb').innerHTML=`<span class="ok">Yes! Great detective work! 🔑🔑🔑 (clues used: ${clueN})</span>`;
+  key('detective',3); $('#evidence').classList.remove('hidden');
+  if(!sc.classList.contains('noimg')){ const s=SUSPECTS.find(s=>s.id===THIEF); const ev=$('#evImg'); ev.textContent=''; ev.style.backgroundImage="url('../../img/scenes/castle-detective.jpg')";
+    ev.style.backgroundPosition=`${EVIDENCE.x}% ${EVIDENCE.y}%`; } }
+/* case notes */
+const CN=[['The fox has got a','bike','.'],['The bear','has','got a blue hat.'],['The cat','hasn\'t','got glasses.'],['The rabbit','can\'t','fly.'],['The owl','can','fly.'],['The thief is the','owl','!']];
+const CNW=['bike','has','hasn\'t','can','can\'t','owl','kite','glasses'];
+$('#cnWords').innerHTML=CNW.map(w=>`<span class="chip" onclick="say(${JSON.stringify(w).replace(/"/g,'&quot;')})">${w} 🔊</span>`).join('');
+$('#cnGaps').innerHTML='<h3>📁 CASE NOTES</h3>'+CN.map(([a,ans,b],i)=>`<div class="write" style="font-size:1.1rem">${i+1}. ${a} <input data-a="${ans}" style="min-width:110px;width:120px" autocomplete="off" spellcheck="false"> ${b}</div>`).join('');
+$('#cnChk').onclick=()=>{ let ok=0; document.querySelectorAll('#cnGaps input').forEach(inp=>{ const g=inp.value.trim().replace(/[’`]/g,"'").toLowerCase()===inp.dataset.a.toLowerCase(); inp.style.borderColor=g?'#4caf50':'#e85d75'; if(g) ok++; });
+  $('#cnFb').innerHTML=`${ok} / ${CN.length}`+(ok===CN.length?' <span class="ok">Case closed! 🔑</span>':''); if(ok===CN.length) key('casenotes',2); };
+$('#cnShow').onclick=()=>document.querySelectorAll('#cnGaps input').forEach(inp=>inp.value=inp.dataset.a);
+$('#ownChk').onclick=()=>{ const r=[]; let good=0; [['#own1',/\bhas got\b/i,'has got'],['#own2',/\bcan\b/i,'can']].forEach(([sel,re,need],i)=>{ const inp=$(sel), v=inp.value.trim(); const p=[];
+  if(!v){ r.push(`${i+1}: напиши речення`); return; } if(!/^[A-Z]/.test(v)) p.push('велика літера'); if(!/[.!]$/.test(v)) p.push('крапка'); if(!re.test(v)) p.push(`слово «${need}»`);
+  inp.style.borderColor=p.length?'#e85d75':'#4caf50'; if(!p.length) good++; r.push(`${i+1}: ${p.length?'перевір — '+p.join(', '):'✓'}`); });
+  $('#ownFb').innerHTML=r.join('<br>')+(good===2?'<br><span class="ok">Great sentences! 🔑</span>':''); if(good===2) key('own',2); };
+$('#gwBtn').onclick=()=>{ $('#gwFb').innerHTML='Example: <i>It has got a blue hat. It can take photos. Who is it?</i> — <b>The bear!</b>'; say('It has got a blue hat. It can take photos. Who is it? The bear!'); };
+/* grammar panel tabs */
+document.querySelectorAll('#gtabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#gtabs button').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.gsec').forEach(s=>s.classList.toggle('on',s.id==='g-'+b.dataset.g)); });
+function openGrammar(g){ hide(); $('#grammar').classList.add('show'); const b=document.querySelector(`#gtabs button[data-g="${g}"]`); if(b) b.click(); }
+
+/* ---------- 15. Board game ---------- */
+const CELLS=[
+ {t:'start'},{w:'castle',q:'Have you got a castle? Who has got a castle?'},{w:'ride a bike',q:'Can you ride a bike? When do you ride a bike?'},{sp:'⭐'},
+ {w:'go swimming',q:'Do you go swimming? On what day?'},{w:'fly a kite',q:'Can you fly a kite? Have you got a kite?'},{sp:'↩'},{w:'play football',q:'Do you play football on Saturdays?'},
+ {w:'take photos',q:'Can you take photos? Have you got a camera?'},{sp:'🎲'},{w:'listen to music',q:'Do you listen to music in the car?'},{w:'play computer games',q:'Do you play computer games at the weekend?'},
+ {sp:'⭐'},{w:'play hide-and-seek',q:'Can you play hide-and-seek? Where do you hide?'},{n:'13',q:'Say the numbers from 13 to 20!'},{sp:'↩'},
+ {w:'castle',q:'Can a dragon live in a castle? What has a castle got?'},{n:'Monday',q:'What day is after Monday? And before Sunday?'},{sp:'🎲'},{w:'fly a kite',q:'Can Spark fly? Can you fly?'},
+ {sp:'⭐'},{w:'ride a bike',q:'Has your mum got a bike? Have you got a bike?'},{n:'20',q:'Count from 20 to 11!'},{t:'end'}];
+const SPQ={'⭐':'Ask Mum any question! / Постав мамі будь-яке запитання!','↩':'Oops! Go back 2. / Назад на 2!','🎲':'Roll again! / Кидай ще раз!'};
+let pos=[0,0],turn=0,curQ='';
+function drawBoard(){ $('#board').innerHTML=CELLS.map((c,i)=>{ const toks=(pos[0]===i?'<span class="tok a"></span>':'')+(pos[1]===i?'<span class="tok b"></span>':'');
+  if(c.t) return `<div class="cell sp"><span class="cn">${i+1}</span>${c.t==='start'?'🏁':'🏆'}${toks}</div>`;
+  if(c.sp) return `<div class="cell sp"><span class="cn">${i+1}</span>${c.sp}${toks}</div>`;
+  if(c.n) return `<div class="cell sp" style="font-size:1rem"><span class="cn">${i+1}</span>${c.n}${toks}</div>`;
+  return `<div class="cell"><span class="cn">${i+1}</span>${photo(c.w)}<span class="lbl">&nbsp;</span>${toks}</div>`; }).join(''); }
+$('#roll').onclick=()=>{ const d=1+Math.floor(Math.random()*6); $('#die').textContent=d; say(String(d));
+  let p=Math.min(CELLS.length-1,pos[turn]+d); const c=CELLS[p];
+  if(c.sp==='↩') p=Math.max(0,p-2);
+  pos[turn]=p; drawBoard(); const who=turn?'Mum':'Illya';
+  if(CELLS[p].t==='end'){ $('#qBox').innerHTML=`🏆 <b>${who} wins!</b> Well done!`; key('game',3); curQ=''; return; }
+  if(c.sp){ $('#qBox').innerHTML=`<b>${who}:</b> ${SPQ[c.sp]}`; curQ=''; if(c.sp==='🎲') return; }
+  else { $('#qBox').innerHTML=`<b>${who}:</b> ${c.w?'What is it? Say the words! / Що на картинці?':'Read it!'}`; curQ=c.q; }
+  if(c.sp!=='🎲'){ turn=1-turn; $('#turn').textContent=turn?'Mum':'Illya'; } };
+$('#qBtn').onclick=()=>{ if(!curQ) return; $('#qBox').innerHTML=`❓ ${curQ}<br><span class="uk">Відповідай повним реченням, потім спитай суперника.</span>`; say(curQ); };
+drawBoard();
+
+/* ---------- 14. Can-do ---------- */
+const CD=['count from 11 to 20','say what I can and can\'t do','say the days of the week','talk about my week','read the story about Leo and Spark'];
+const cdState=store.get('cando-review02-1',{});
+$('#cando2').innerHTML='<h3 style="margin-top:0">I can…</h3>'+CD.map((t,i)=>`<div class="tf" style="justify-content:space-between"><span>${t}</span><span class="faces" data-i="${i}">${['😃','🙂','🤔'].map(f=>`<button class="${cdState[i]===f?'on':''}">${f}</button>`).join('')}</span></div>`).join('');
+document.querySelectorAll('#cando2 .faces').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{ s.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cdState[s.dataset.i]=b.textContent; store.set('cando-review02-1',cdState); }));
+
+go(0);
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@ window.COURSE = {
     { id: "review02", kind: "review", title: "Winter review", uk: "Зимове повторення: Units 0–2",
       dates: "23–30 грудня", color: "#7a8cff",
       lessons: [
-        { n: 1, name: "Meet the Explorers + My week", uk: "Повторення Units 0–1 і перевірка читання", file: "lessons/review02/lesson1.html", ready: false },
+        { n: 1, name: "Meet the Explorers + My week", uk: "Повторення Units 0–1 і перевірка читання", file: "lessons/review02/lesson1.html", ready: true },
         { n: 2, name: "Birthdays", uk: "Повторення Unit 2 + казка «Three Billy-Goats»", file: "lessons/review02/lesson2.html", ready: false }
       ] },
     { id: "u3", kind: "unit", num: 3, title: "His hair is curly", uk: "Зовнішність", dates: "5–11 січня", color: "#ff8a3d",
